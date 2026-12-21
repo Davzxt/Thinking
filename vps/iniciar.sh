@@ -14,4 +14,8 @@ for s in gateway:vps/gateway.py worker:worker/worker.py; do
   echo $! > "logs/$name.pid"
 done
 sleep 3
-curl -fsS "http://127.0.0.1:${PORT:-8787}/healthz" && echo " <- porta de entrada no ar"
+if curl -fsS "http://127.0.0.1:${PORT:-8787}/healthz"; then
+  echo " <- porta de entrada no ar (porta ${PORT:-8787})"
+else
+  echo "A porta de entrada não subiu. Últimas linhas de logs/gateway.log:"; tail -15 logs/gateway.log; exit 1
+fi

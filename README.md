@@ -25,8 +25,8 @@ sudo apt-get update && sudo apt-get install -y git && git clone https://github.c
 ```
 Ele instala o Postgres e o PyTorch, gera os segredos, baixa a Wikipedia em português e liga tudo. Demora alguns minutos.
 
-### 2. Publicar a porta 8787
-No seu computador (ou no painel da instabox):
+### 2. Publicar a porta
+No seu computador (ou no painel da instabox), com a porta que o instalador mostrar (normalmente 8787):
 ```
 instabox port publish NOME-DA-VPS 8787
 ```
