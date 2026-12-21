@@ -19,9 +19,9 @@ O site roda na Vercel (**Root Directory = `web`**). O banco, os arquivos e o wor
 Não precisa de Neon, R2 nem Resend. O login é com e-mail e senha.
 
 ### 1. Instalar a VPS
-Entre na VPS pelo `ssh` e cole:
+Entre na VPS pelo `ssh` e cole (se você já é `root`, tire os `sudo`; não rode o `instalar.sh` com `sudo`):
 ```
-git clone https://github.com/Davzxt/Thinking.git && cd Thinking && sh vps/instalar.sh https://SEU-SITE.vercel.app
+sudo apt-get update && sudo apt-get install -y git && git clone https://github.com/Davzxt/Thinking.git && cd Thinking && sh vps/instalar.sh https://SEU-SITE.vercel.app
 ```
 Ele instala o Postgres e o PyTorch, gera os segredos, baixa a Wikipedia em português e liga tudo. Demora alguns minutos.
 
