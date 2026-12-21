@@ -1,0 +1,7 @@
+numpy
+safetensors
+requests
+cryptography
+tokenizers<1.0
+pillow
+boto3

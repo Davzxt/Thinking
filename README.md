@@ -1,0 +1,83 @@
+# Thinking
+
+Site e app (PWA) onde pessoas criam arquiteturas de IA leves, treinam no próprio PC (1 h por dia) e disputam um placar.
+
+```
+web/            site, app PWA e API (Next.js, vai para a Vercel)
+core/           rede, treino e prova de treino (Python, usado pelos dois abaixo)
+local-trainer/  app que a pessoa roda no PC dela
+vps/            instalador, banco e porta de entrada da sua VPS
+worker/         o que roda nas suas VPS: confere treinos e gera respostas
+scripts/pack.py gera os .zip que o site oferece para baixar
+```
+
+As VPS **não treinam para ninguém**. Elas conferem os treinos, calculam a nota e geram as respostas do playground.
+
+## Publicar
+
+O site roda na Vercel (**Root Directory = `web`**). O banco, os arquivos e o worker rodam na sua VPS.
+Não precisa de Neon, R2 nem Resend. O login é com e-mail e senha.
+
+### 1. Instalar a VPS
+Entre na VPS pelo `ssh` e cole:
+```
+git clone https://github.com/Davzxt/Thinking.git && cd Thinking && sh vps/instalar.sh https://SEU-SITE.vercel.app
+```
+Ele instala o Postgres e o PyTorch, gera os segredos, baixa a Wikipedia em português e liga tudo. Demora alguns minutos.
+
+### 2. Publicar a porta 8787
+No seu computador (ou no painel da instabox):
+```
+instabox port publish NOME-DA-VPS 8787
+```
+Deixe a porta **pública**. A proteção é a própria senha do sistema. Copie o endereço `https` que aparecer.
+
+### 3. Ligar o site na VPS
+Na VPS, rode `cat vercel.env`. Cole o conteúdo em Vercel › projeto › Settings › Environment Variables, troque o valor de
+`GATEWAY_URL` pelo endereço do passo 2 e clique em Redeploy. **Não mande esse texto para ninguém.**
+
+### 4. Virar admin
+Crie sua conta no site e, na VPS:
+```
+sh vps/admin.sh promover SEU_EMAIL
+```
+Outros comandos: `sh vps/admin.sh senha EMAIL` (senha nova) e `sh vps/iniciar.sh` (religa tudo depois de reiniciar a VPS).
+
+### Segunda VPS (opcional)
+Ela só ajuda a conferir e gerar. Na primeira: `sh vps/admin.sh worker vps-2` (mostra o token). Na segunda:
+```
+git clone https://github.com/Davzxt/Thinking.git && cd Thinking && sh worker/install-vps.sh https://SEU-SITE.vercel.app
+```
+
+### Cuidados com a instabox
+- No plano grátis a máquina pausa depois de 30 minutos parada e tem tempo máximo ligada. O site pode demorar a acordar ou
+  ficar fora do ar por alguns minutos. No plano pago, desligue a pausa.
+- Tudo (contas, modelos) fica no disco **dessa VPS**. Faça cópias: `pg_dump "$DATABASE_URL" > copia.sql` e copie a pasta `data/`.
+
+### Outros datasets
+Use `worker/prepare_dataset.py ... --out data/storage` na VPS e aprove em `/app/admin`. Só dados com licença de uso comercial.
+
+## Limite de 1 hora por dia
+- O servidor conta o tempo com o relógio dele. Mudar a hora do PC não dá tempo extra.
+- O app recebe um ticket assinado a cada 5 minutos.
+- O modelo só entra no placar depois que uma VPS confere o treino e calcula a nota num teste que ninguém baixa.
+
+**O que isso não garante:** nada que roda no PC de outra pessoa é à prova de hacker. Alguém pode copiar os pesos e continuar
+treinando por fora, sem colocar no placar. Treinos grandes são conferidos **em parte** nas VPS de CPU (`verify_steps` em
+`worker/worker.config.json`), então um hacker experiente poderia enganar essa conferência. Aumente `verify_steps` para
+conferir mais (fica mais lento).
+
+Para recusar versões modificadas do app (barreira fraca, mas útil), rode `python scripts/pack.py` e coloque o hash em
+`ALLOWED_TRAINER_HASHES`.
+
+## Contas
+O e-mail não é confirmado (não há serviço de e-mail). Há um limite de 3 contas novas por IP por dia, mas uma pessoa
+com vários IPs consegue criar várias contas e somar horas de treino.
+
+## Desenvolver
+Precisa de um Postgres local (`thinking:thinking@127.0.0.1:5432/thinking`) e da porta de entrada rodando.
+```
+python vps/gateway.py                      # arquivos em data/storage
+cd web && npm install && npm run db:migrate && npm run db:seed && npm run dev
+python worker/prepare_dataset.py ... --out data/storage
+```

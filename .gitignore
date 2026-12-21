@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.data/
+data/
+logs/
+.venv/
+.env
+.env.local
+vercel.env
+ticket.pem
+__pycache__/
+*.tsbuildinfo
+web/next-env.d.ts
+worker/PAUSAR
+worker/worker.config.json
