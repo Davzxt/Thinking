@@ -19,4 +19,14 @@ Treino: 113 s em 4 núcleos. Tamanho: 596 MB. Resposta: 51 ms.
 O placar antigo não é imparcial: quem melhorou o código é quem escreveu as frases escondidas.
 
 A rodada 2 do DeepSeek (277 mil tokens) fez só diagnóstico: não mudou o código.
-A comparação com um modelo GPT (`chatgpt.py`) ainda não foi feita: a API respondeu 503.
+
+## Comparação com um modelo GPT (2026-12-23)
+As mesmas 200 primeiras perguntas de prova, com a mesma correção (resposta exata):
+
+| Modelo | Acertos |
+|---|---|
+| gpt-6.3-astra (pela API de um revendedor, não o app ChatGPT) | 93/200 (46,5%) |
+| Versão 2 | 38/200 (19,0%) |
+
+A correção exata conta como erro respostas certas escritas de outro jeito, nos dois casos.
+A versão 2 vai melhor nessas 200 (19%) que no conjunto todo (11,6%): compare só dentro da mesma tabela.
