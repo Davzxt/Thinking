@@ -73,7 +73,7 @@ def main():
                 notas = open(cam, encoding="utf-8", errors="replace").read()[-3000:]
             hist.append({"role": "user", "content": obs})
             estado = f"\n\nCréditos restantes: {a.orcamento - gasto} tokens. Melhor placar: {melhor}.\nNOTAS.md:\n{notas}"
-            msgs = [{"role": "system", "content": sistema + estado}] + hist[-13:]
+            msgs = [{"role": "system", "content": sistema + estado}] + hist[-9:]
             # reserva o pior caso antes de chamar, para nunca estourar o orçamento
             entrada = sum(len(m["content"]) for m in msgs) // 3
             folga = a.orcamento - gasto - entrada
@@ -88,7 +88,7 @@ def main():
             bloco = re.search(r"```(?:bash|sh)\n(.*?)```", texto, re.S)
             if bloco:
                 cod, saida = sandbox.rodar(bloco.group(1), trab, 330)
-                obs = f"[saída, código {cod}]\n{saida[-4000:]}"
+                obs = f"[saída, código {cod}]\n{saida[-3000:]}"
             elif texto.strip().startswith("AVALIAR"):
                 try:
                     res = placar.avaliar(trab, os.path.join(trab, "dados"))

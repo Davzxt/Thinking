@@ -27,4 +27,4 @@ sudo python3 placar.py pasta-da-referencia
 ```
 
 ## Limites da sandbox
-Sem rede, usuário sem privilégio, `/tmp` próprio. É isolamento de processo, não uma máquina virtual: rode numa máquina sem coisas importantes.
+Sem rede, usuário sem privilégio, `/tmp` próprio; o agente só vê a própria pasta (o projeto, `/home` e `/root` ficam escondidos). É isolamento de processo, não uma máquina virtual: rode numa máquina sem coisas importantes.
