@@ -197,7 +197,11 @@ class Base:
                     juntar(item, s)
 
         vistos = [(i, "ent", n) for n, i in enumerate(ents)]
-        vistos += [(i, "busca", n) for n, i in enumerate(self.buscar(palavras)) if i not in ents]
+        achados = self.buscar(palavras, 25)
+        raras = sorted(dict.fromkeys(palavras), key=lambda w: -idf[radical(w)])[:3]
+        for extra in (self.buscar(raras, 8), self.buscar(raras[:1], 8)):
+            achados += [i for i in extra if i not in achados]
+        vistos += [(i, "busca", n) for n, i in enumerate(achados) if i not in ents]
         for i, fonte, ordem in vistos:
             doc_sinais, resto, classe_doc = do_doc(i)
             if fonte == "busca":

@@ -1,9 +1,10 @@
 """Monta o índice com a Wikipédia e aprende os pesos com perguntas respondidas. Meta: menos de 5 minutos."""
-import gzip, json, math, os, random, re, sqlite3, sys, time
+import gzip, json, math, multiprocessing, os, random, re, sqlite3, sys, time
 import conhecimento as C
 
 INICIO = time.time()
 PRAZO = 285
+ERRADOS = 300
 
 def indexar(arq, destino):
     if os.path.exists(destino): os.remove(destino)
@@ -33,38 +34,51 @@ def indexar(arq, destino):
     db.commit(); db.close()
     return n
 
-def aprender(base, perguntas):
+def um_exemplo(p):
+    """Roda em um dos processos: devolve (sinais, certos) se a resposta está entre os candidatos."""
+    cands = BASE.candidatos(p["p"])
+    certos = [i for i, (t, _) in enumerate(cands.values()) if C.certo(t, p["g"])]
+    if not certos: return None
+    sinais = [s for _, s in cands.values()]
+    errados = [i for i in range(len(sinais)) if i not in set(certos)]
+    errados = random.Random(len(sinais)).sample(errados, min(ERRADOS, len(errados)))
+    return [sinais[i] for i in certos] + [sinais[i] for i in errados], list(range(len(certos)))
+
+def abrir(caminho):
+    global BASE
+    BASE = C.Base(caminho)
+
+def aprender(perguntas):
     exemplos = []
-    for p in perguntas:
-        if time.time() - INICIO > PRAZO * 0.75: break
-        cands = base.candidatos(p["p"])
-        certos = [i for i, (c, (t, s)) in enumerate(cands.items()) if C.certo(t, p["g"])]
-        if certos:
-            exemplos.append(([s for _, s in cands.values()], certos))
-        aprender.vistas += 1
+    with multiprocessing.Pool(os.cpu_count(), abrir, ("modelo.db",)) as pool:
+        for ex in pool.imap(um_exemplo, perguntas, chunksize=8):
+            aprender.vistas += 1
+            if ex: exemplos.append(ex)
+            if time.time() - INICIO > PRAZO * 0.75: break
     print(f"candidatos prontos: {aprender.vistas} perguntas, {len(exemplos)} com a resposta entre os candidatos "
           f"({time.time()-INICIO:.0f}s)", flush=True)
+    return ajustar(exemplos, 8)
+
+def ajustar(exemplos, voltas):
     pesos, soma = {}, {}
-    ordem, epocas, acertos = random.Random(0), 0, 0
-    while epocas < 8 and time.time() - INICIO < PRAZO - 30:
+    exemplos = list(exemplos)
+    ordem, epocas = random.Random(0), 0
+    while epocas < voltas and time.time() - INICIO < PRAZO - 20:
         ordem.shuffle(exemplos)
-        passo, acertos = 0.25 / (1 + 0.4 * epocas), 0
+        passo = 0.25 / (1 + 0.4 * epocas)
         for sinais, certos in exemplos:
-            if time.time() - INICIO > PRAZO - 15: break
             notas = [C.nota(pesos, s) for s in sinais]
             topo = max(notas)
-            acertos += notas.index(topo) in certos
             e = [math.exp(x - topo) for x in notas]
             z = sum(e); zc = sum(e[i] for i in certos)
             certos_s = set(certos)
             for i, s in enumerate(sinais):
                 g = (e[i] / zc if i in certos_s else 0) - e[i] / z
-                if abs(g) < 1e-4: continue
+                if abs(g) < 2e-3: continue
                 for k, v in s.items():
                     pesos[k] = pesos.get(k, 0) + passo * g * v
         epocas += 1
         for k, v in pesos.items(): soma[k] = soma.get(k, 0) + v
-        print(f"volta {epocas}: acerto durante o treino {100*acertos/max(1,aprender.vistas):.1f}% ({time.time()-INICIO:.0f}s)", flush=True)
     media = {k: v / max(1, epocas) for k, v in soma.items()}
     return {k: round(v, 3) for k, v in media.items() if abs(v) > 0.02}
 
@@ -79,13 +93,8 @@ if __name__ == "__main__":
     ajuste = []
     if os.environ.get("AJUSTE"):
         ajuste, lista = lista[::10], [p for i, p in enumerate(lista) if i % 10]
-    pesos = aprender(base, lista)
+    pesos = aprender(lista)
     if ajuste:
-        ok = tem = 0
-        for p in ajuste:
-            cands = base.candidatos(p["p"])
-            tem += any(C.certo(t, p["g"]) for t, _ in cands.values())
-            r = C.responder_fato(base, pesos, p["p"])
-            ok += bool(r) and C.certo(r, p["g"])
-        print(f"AJUSTE: acerto {100*ok/len(ajuste):.1f}% · resposta entre candidatos {100*tem/len(ajuste):.1f}% de {len(ajuste)}")
+        ok = sum(C.certo(C.responder_fato(base, pesos, p["p"]) or "", p["g"]) for p in ajuste)
+        print(f"AJUSTE: acerto {100*ok/len(ajuste):.1f}% de {len(ajuste)}")
     json.dump(pesos, open("pesos.json", "w"), ensure_ascii=False)
