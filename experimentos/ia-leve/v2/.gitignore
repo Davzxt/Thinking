@@ -1,0 +1,8 @@
+dados/
+bruto/
+modelo.db
+pesos.json
+prova_mkqa.jsonl
+placar-*/
+respostas_chatgpt.json
+rodada2/

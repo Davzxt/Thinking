@@ -1,6 +1,6 @@
 """Laço: o DeepSeek trabalha na sandbox até bater a meta ou acabarem os créditos.
 Uso: sudo python3 laco.py --meta 80 --orcamento 300000"""
-import argparse, json, os, re, shutil, sys, time, urllib.request, urllib.error
+import argparse, importlib.util, json, os, re, shutil, sys, time, urllib.request, urllib.error
 import sandbox, placar
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -47,10 +47,18 @@ def main():
     ap.add_argument("--orcamento", type=int, default=300000, help="tokens no total")
     ap.add_argument("--passos", type=int, default=200)
     ap.add_argument("--dados")
+    ap.add_argument("--saida", default=AQUI, help="pasta com trabalho/, melhor/ e diario.jsonl")
+    ap.add_argument("--prompt", default=os.path.join(AQUI, "prompt.txt"))
+    ap.add_argument("--placar", help="arquivo .py com avaliar(candidato, dados)")
     ap.add_argument("--simulado", help="JSON com respostas prontas, para testar sem API")
     a = ap.parse_args()
     if os.geteuid() != 0: sys.exit("Precisa de root (sudo) para isolar a sandbox.")
-    trab = os.path.join(AQUI, "trabalho"); os.makedirs(trab, exist_ok=True)
+    saida_dir = os.path.abspath(a.saida)
+    trab = os.path.join(saida_dir, "trabalho"); os.makedirs(trab, exist_ok=True)
+    juiz = placar
+    if a.placar:
+        spec = importlib.util.spec_from_file_location("juiz", a.placar)
+        juiz = importlib.util.module_from_spec(spec); spec.loader.exec_module(juiz)
     if a.dados:
         destino = os.path.join(trab, "dados")
         apagar(destino)
@@ -62,17 +70,17 @@ def main():
     if cod == 0: sys.exit("A sandbox consegue ler o gabarito; não vou rodar.")
 
     falsas = json.load(open(a.simulado)) if a.simulado else None
-    sistema = open(os.path.join(AQUI, "prompt.txt"), encoding="utf-8").read().replace("{meta}", str(a.meta))
+    sistema = open(a.prompt, encoding="utf-8").read().replace("{meta}", str(a.meta))
     hist, gasto, melhor, obs = [], 0, -1.0, "Comece."
     # ao reiniciar, o teto de tokens e o melhor placar continuam de onde pararam
-    registro = os.path.join(AQUI, "diario.jsonl")
+    registro = os.path.join(saida_dir, "diario.jsonl")
     if os.path.isfile(registro):
         with open(registro, encoding="utf-8") as f:
             for linha in f:
                 d = json.loads(linha)
                 gasto, melhor = d["gasto"], d.get("melhor", melhor)
         obs = "Você foi reiniciado. Leia NOTAS.md e continue."
-    with open(os.path.join(AQUI, "diario.jsonl"), "a", encoding="utf-8") as diario:
+    with open(registro, "a", encoding="utf-8") as diario:
         for passo in range(1, a.passos + 1):
             notas = ""
             cam = os.path.join(trab, "NOTAS.md")
@@ -98,16 +106,17 @@ def main():
                 obs = f"[saída, código {cod}]\n{saida[-3000:]}"
             elif re.search(r"^\s*AVALIAR\b", texto, re.M):
                 try:
-                    res = placar.avaliar(trab, os.path.join(trab, "dados"))
+                    res = juiz.avaliar(trab, os.path.join(trab, "dados"))
                 except (OSError, shutil.Error) as e:
                     res = {"erro": str(e)[:500]}
                 obs = "[placar]\n" + json.dumps(res, ensure_ascii=False)
                 nota = res.get("guardado", -1)
                 if nota > melhor:
                     melhor = nota
-                    guarda = os.path.join(AQUI, "melhor")
+                    guarda = os.path.join(saida_dir, "melhor")
                     apagar(guarda)
-                    shutil.copytree(trab, guarda, symlinks=True)
+                    shutil.copytree(trab, guarda, symlinks=True,
+                                    ignore=shutil.ignore_patterns("dados", "modelo.db", "pesos.json", "__pycache__"))
                     os.chmod(guarda, 0o700)
             else:
                 obs = "Responda com um bloco ```bash ou com AVALIAR."
