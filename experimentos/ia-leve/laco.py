@@ -34,6 +34,13 @@ def apagar(caminho):
     if os.path.islink(caminho) or os.path.isfile(caminho): os.unlink(caminho)
     elif os.path.isdir(caminho): shutil.rmtree(caminho)
 
+def comando(texto):
+    """Acha o comando. O DeepSeek às vezes fecha o bloco com marcas de chamada de ferramenta."""
+    for padrao in (r"```(?:bash|sh)\n(.*?)(?:```|</｜｜DSML｜｜)",
+                   r'DSML｜｜ parameter name="[^"]*"[^>]*>(.*?)</｜｜DSML｜｜'):
+        m = re.search(padrao, texto, re.S)
+        if m and m.group(1).strip(): return m.group(1)
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--meta", type=float, default=80)
@@ -85,11 +92,11 @@ def main():
                 texto, g = chamar(msgs, min(8000, folga))
             gasto += g
             hist.append({"role": "assistant", "content": texto or "(vazio)"})
-            bloco = re.search(r"```(?:bash|sh)\n(.*?)```", texto, re.S)
+            bloco = comando(texto)
             if bloco:
-                cod, saida = sandbox.rodar(bloco.group(1), trab, 330)
+                cod, saida = sandbox.rodar(bloco, trab, 330)
                 obs = f"[saída, código {cod}]\n{saida[-3000:]}"
-            elif texto.strip().startswith("AVALIAR"):
+            elif re.search(r"^\s*AVALIAR\b", texto, re.M):
                 try:
                     res = placar.avaliar(trab, os.path.join(trab, "dados"))
                 except (OSError, shutil.Error) as e:
