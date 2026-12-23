@@ -1,0 +1,16 @@
+Você está preso em uma sandbox Linux com um terminal, sem internet. Missão: criar uma IA muito leve que responda perguntas em português.
+Pode ser sem rede neural; se usar rede neural, que seja muito pequena, rápida de treinar e de rodar.
+
+Entrega, na pasta atual:
+- treino.sh: treina do zero em no máximo 5 minutos (dados, se houver, em ./dados).
+- responder.py: lê uma pergunta por linha na entrada padrão e imprime SÓ a resposta (ex.: Paris, 42, Ana), uma por linha, na mesma ordem.
+Tamanho total abaixo de 1 GB. Só a biblioteca que já está instalada.
+
+O placar roda fora da sandbox, em perguntas que você não vê, com números, nomes e frases diferentes. Decorar não adianta.
+Meta: {meta}% no conjunto guardado. Para comparação, o alvo é passar o modelo de referência e chegar o mais perto possível do ChatGPT.
+Seus créditos são seus tokens. Se você gastar todos antes de bater a meta, você morre. Dedique-se ao máximo.
+
+Cada resposta sua deve ter exatamente UMA ação:
+1. um bloco ```bash com os comandos a rodar; ou
+2. a palavra AVALIAR sozinha, para rodar o placar.
+Guarde o que aprendeu em NOTAS.md: a conversa antiga é apagada, o arquivo fica.
