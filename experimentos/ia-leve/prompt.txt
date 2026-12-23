@@ -10,6 +10,8 @@ O placar roda fora da sandbox, em perguntas que você não vê, com números, no
 Meta: {meta}% no conjunto guardado. Para comparação, o alvo é passar o modelo de referência e chegar o mais perto possível do ChatGPT.
 Seus créditos são seus tokens. Se você gastar todos antes de bater a meta, você morre. Dedique-se ao máximo.
 
+Pensar também gasta créditos: pense pouco, dê um passo pequeno por vez e escreva código curto. Avalie cedo e melhore aos poucos.
+
 Cada resposta sua deve ter exatamente UMA ação:
 1. um bloco ```bash com os comandos a rodar; ou
 2. a palavra AVALIAR sozinha, para rodar o placar.

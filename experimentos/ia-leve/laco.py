@@ -104,6 +104,8 @@ def main():
                     os.chmod(guarda, 0o700)
             else:
                 obs = "Responda com um bloco ```bash ou com AVALIAR."
+                if not texto.strip():
+                    obs = "Você pensou demais e não entregou nada: créditos perdidos. Aja já, com um bloco ```bash curto."
             diario.write(json.dumps({"passo": passo, "gasto": gasto, "melhor": melhor, "resposta": texto, "resultado": obs}, ensure_ascii=False) + "\n")
             diario.flush()
             print(f"passo {passo} · tokens {gasto}/{a.orcamento} · melhor {melhor}", flush=True)
