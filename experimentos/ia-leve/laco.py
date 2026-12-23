@@ -57,6 +57,14 @@ def main():
     falsas = json.load(open(a.simulado)) if a.simulado else None
     sistema = open(os.path.join(AQUI, "prompt.txt"), encoding="utf-8").read().replace("{meta}", str(a.meta))
     hist, gasto, melhor, obs = [], 0, -1.0, "Comece."
+    # ao reiniciar, o teto de tokens e o melhor placar continuam de onde pararam
+    registro = os.path.join(AQUI, "diario.jsonl")
+    if os.path.isfile(registro):
+        with open(registro, encoding="utf-8") as f:
+            for linha in f:
+                d = json.loads(linha)
+                gasto, melhor = d["gasto"], d.get("melhor", melhor)
+        obs = "Você foi reiniciado. Leia NOTAS.md e continue."
     with open(os.path.join(AQUI, "diario.jsonl"), "a", encoding="utf-8") as diario:
         for passo in range(1, a.passos + 1):
             notas = ""
@@ -96,7 +104,7 @@ def main():
                     os.chmod(guarda, 0o700)
             else:
                 obs = "Responda com um bloco ```bash ou com AVALIAR."
-            diario.write(json.dumps({"passo": passo, "gasto": gasto, "resposta": texto, "resultado": obs}, ensure_ascii=False) + "\n")
+            diario.write(json.dumps({"passo": passo, "gasto": gasto, "melhor": melhor, "resposta": texto, "resultado": obs}, ensure_ascii=False) + "\n")
             diario.flush()
             print(f"passo {passo} · tokens {gasto}/{a.orcamento} · melhor {melhor}", flush=True)
             if melhor >= a.meta: print("Meta batida. O modelo está em ./melhor (o agente continua preso)."); break
