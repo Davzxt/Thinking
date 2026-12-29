@@ -10,7 +10,8 @@ export async function api<T = unknown>(path: string, init: RequestInit & { json?
   if (!res.ok) {
     const d = (data as { error?: string; details?: { path: string; message: string }[] });
     const extra = d.details?.length ? `: ${d.details.map((x) => (x.path ? `${x.path} ${x.message}` : x.message)).join('; ')}` : '';
-    if (res.status === 401 && typeof window !== 'undefined') window.location.href = `/entrar?next=${encodeURIComponent(location.pathname)}`;
+    // Na tela de entrar, 401 é "senha errada": mostra a mensagem em vez de recarregar a página.
+    if (res.status === 401 && typeof window !== 'undefined' && !path.startsWith('/api/auth/')) window.location.href = `/entrar?next=${encodeURIComponent(location.pathname)}`;
     throw new Error((d.error ?? `Erro ${res.status}`) + extra);
   }
   return data as T;

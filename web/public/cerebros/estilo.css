@@ -83,3 +83,23 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 @media(prefers-reduced-motion:reduce){.plv>span{transition:none;transform:none!important}.vivo .eg[data-i],.nd.novo .c{animation:none}}
 .ato.fim{min-height:calc(100svh - 64px)!important;padding-bottom:8vh!important;align-items:end}.fim>div{max-width:none!important}.fim h2{font-size:clamp(46px,min(8.4vw,15vh),150px)}
 @media(max-width:860px){#cabeca{top:26svh;height:35svh}.fim h2{font-size:15vw}}
+
+/* ---------- menu único ---------- */
+.menu{position:relative}.menu summary{list-style:none;cursor:pointer;padding:11px 12px;border-radius:99px;font-weight:500}.menu summary::-webkit-details-marker{display:none}.menu summary::after{content:"";display:inline-block;width:.45em;height:.45em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px);margin-left:8px}.menu summary:hover{background:var(--sa)}.menu.ativo summary{background:var(--co);color:var(--iv)}
+.menu>div{position:absolute;top:calc(100% + 8px);left:0;min-width:240px;background:var(--iv);border:1.5px solid var(--ink);border-radius:18px;padding:8px;display:grid;z-index:30;box-shadow:0 12px 30px rgba(20,22,31,.14)}.menu>div a{padding:10px 14px;border-radius:12px;color:var(--ink)!important}.menu>div a:hover{background:var(--sa)}.menu>div a[aria-current]{background:var(--co);color:var(--iv)!important}
+#topo nav{overflow:visible}
+@media(max-width:1180px){#topo nav{overflow-x:auto;overflow-y:visible}.menu>div{position:fixed;top:auto;left:16px;right:16px;margin-top:8px}}
+/* ---------- LLM ---------- */
+.lt h2{font-size:clamp(36px,5vw,72px);letter-spacing:-.035em;margin-bottom:8px}.lt p{font-size:19px;max-width:60ch}.lt{margin-bottom:18px}
+.llm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}.lp{border:1.5px solid var(--ink);border-radius:24px;padding:20px;background:#fff;display:grid;gap:10px}.lc2{background:var(--co);color:var(--iv);border-color:var(--co)}.lc2 .hint{color:var(--cs)}.lc2 .btn{background:var(--iv);color:var(--co);border-color:var(--iv)}.lc2 button{border-color:var(--iv)}.lc2 button:hover{background:var(--cd)}.lc2 .saida{background:var(--cd);border-radius:14px;padding:12px;min-height:90px;color:var(--iv)}
+.lp h3{display:flex;align-items:center;gap:10px;margin:6px 0 2px}.lp h3 b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--iv);font:600 15px var(--fu)}.lc2 h3 b{background:var(--iv);color:var(--co)}
+.dss{display:grid;gap:8px}.dsc{display:grid;grid-template-columns:auto 1fr;column-gap:10px;border:1.5px solid var(--li);border-radius:14px;padding:10px 12px;cursor:pointer}.dsc input{grid-row:span 2;margin-top:4px;accent-color:var(--co)}.dsc span{font-size:14px;color:var(--i2)}.dsc.on{border-color:var(--co);background:var(--cs)}
+.lcams{display:grid;gap:6px}.lc{display:grid;grid-template-columns:28px 1fr 44px;gap:8px;align-items:center}.lc b{font-family:var(--fd);font-size:20px;text-align:center}.lc select{border-radius:10px;background-color:#fff}.lc button{padding:0}
+.pes{font-size:16px;margin:4px 0 0}.pes b{font:400 30px var(--fd)}#lcv{width:100%;height:120px;background:#fff;border-radius:14px}.lc2 .nums b{color:var(--iv)}
+.saida:empty{display:none}#lout{background:var(--sa);border-radius:14px;padding:12px;min-height:60px}.arq{position:relative;overflow:hidden;cursor:pointer;font-weight:600;font-size:15px;border-color:var(--ls)}.arq input{position:absolute;inset:0;opacity:0;cursor:pointer}.lnota{margin-top:20px;max-width:80ch}
+@media(max-width:1100px){.llm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lc2{grid-column:1/-1;order:-1}}
+@media(max-width:700px){.llm{grid-template-columns:minmax(0,1fr)}}
+.chip.leve{border-color:transparent}.chip.cheio{background:var(--co);border-color:var(--co);color:var(--iv)!important}.no3 #topo .chip.cheio{background:var(--txt,var(--co));color:var(--pal,var(--iv))!important;border-color:var(--txt,var(--co))}#conta{display:flex;gap:4px}
+.lc2 .btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--iv)}
+#topo nav>a,.menu summary{flex:none;white-space:nowrap}.menu{flex:none}
+@media(max-width:760px){#topo nav{gap:2px;align-items:center}#topo nav>a,.menu summary{padding:9px 11px;font-size:15px}}

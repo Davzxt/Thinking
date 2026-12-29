@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { sql } from '@/lib/db';
+import { prontoBanco } from '@/lib/banco-cerebros';
 import { requireUser } from '@/lib/auth';
 import { assertSameOrigin, body, HttpError, json, rateLimit, route } from '@/lib/http';
 import { UUID, verCerebro } from '@/lib/cerebros';
@@ -7,6 +8,7 @@ import { UUID, verCerebro } from '@/lib/cerebros';
 type Ctx = { params: Promise<{ id: string }> };
 
 export const POST = route(async (req: Request, ctx: Ctx) => {
+  await prontoBanco();
   assertSameOrigin(req);
   const u = await requireUser();
   await rateLimit(`comment:${u.id}`, 20, 600);
@@ -18,6 +20,7 @@ export const POST = route(async (req: Request, ctx: Ctx) => {
 
 // Apaga um comentário: quem escreveu ou o dono da criação.
 export const DELETE = route(async (req: Request, ctx: Ctx) => {
+  await prontoBanco();
   assertSameOrigin(req);
   const u = await requireUser();
   const b = await verCerebro((await ctx.params).id, u.id);

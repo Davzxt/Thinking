@@ -5,7 +5,7 @@ const media = ' ' + new URL(process.env.GATEWAY_URL || 'http://127.0.0.1:8787').
 
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''),
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'" + (process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''),
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://avatars.githubusercontent.com" + media,
   "font-src 'self'",
@@ -31,10 +31,16 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // a Vercel precisa levar o schema.sql junto, porque as tabelas dos Cérebros se criam sozinhas
+  outputFileTracingIncludes: { '/api/cerebros/**': ['./db/schema.sql'] },
   reactStrictMode: true,
   // Os Cérebros são uma página estática: abrem rápido e funcionam mesmo com a VPS fora do ar.
   async rewrites() {
-    return [{ source: '/cerebros', destination: '/cerebros/index.html' }];
+    return {
+      beforeFiles: [{ source: '/', destination: '/cerebros/index.html' }],
+      afterFiles: [{ source: '/cerebros', destination: '/cerebros/index.html' }],
+      fallback: [],
+    };
   },
   async headers() {
     return [

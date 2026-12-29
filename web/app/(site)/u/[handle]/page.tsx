@@ -48,7 +48,7 @@ export default async function Profile({ params }: { params: Promise<{ handle: st
             {brains.map((b) => (
               <a key={b.slug} href={`/cerebros#criacao-${b.slug}`} className="card-line stack" style={{ '--gap': '6px', textDecoration: 'none', color: 'inherit' } as React.CSSProperties}>
                 <strong translate="no">{b.name}</strong>
-                <span className="small muted">{b.kind === 'cerebro' ? `Cérebro de tamanho ${b.size}` : b.kind === 'mundo' ? 'Mundo' : 'Vida por regras'} · {b.likes_count} curtidas · {b.remixes_count} remixes</span>
+                <span className="small muted">{b.kind === 'cerebro' ? `Cérebro de tamanho ${b.size}` : b.kind === 'llm' ? 'LLM' : b.kind === 'mundo' ? 'Mundo' : 'Vida por regras'} · {b.likes_count} curtidas · {b.remixes_count} remixes</span>
               </a>
             ))}
           </div>

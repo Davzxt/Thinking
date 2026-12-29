@@ -2,8 +2,9 @@
 import { useState } from 'react';
 import { api } from '@/lib/client';
 
-export function LoginForm({ next, github }: { next: string; github: boolean }) {
-  const [mode, setMode] = useState<'login' | 'signup'>('login');
+export function LoginForm({ next, github, inicio = 'login' }: { next: string; github: boolean; inicio?: 'login' | 'signup' }) {
+  const [mode, setMode] = useState<'login' | 'signup'>(inicio);
+  const [semConta, setSemConta] = useState(false);
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
@@ -12,10 +13,10 @@ export function LoginForm({ next, github }: { next: string; github: boolean }) {
   const signup = mode === 'signup';
   return (
     <div className="stack">
-      <div className="row" style={{ '--gap': '8px' } as React.CSSProperties}>
-        {(['login', 'signup'] as const).map((m) => (
-          <button key={m} type="button" className={mode === m ? 'btn btn-sm btn-primary' : 'btn btn-sm'} aria-pressed={mode === m} onClick={() => { setMode(m); setErr(''); }}>
-            {m === 'login' ? 'Entrar' : 'Criar conta'}
+      <div className="abas-conta" role="group" aria-label="Entrar ou criar conta">
+        {(['signup', 'login'] as const).map((m) => (
+          <button key={m} type="button" aria-pressed={mode === m} onClick={() => { setMode(m); setErr(''); setSemConta(false); }}>
+            {m === 'login' ? 'Já tenho conta' : 'Criar conta'}
           </button>
         ))}
       </div>
@@ -31,6 +32,7 @@ export function LoginForm({ next, github }: { next: string; github: boolean }) {
             window.location.assign(next);
           } catch (e) {
             setErr((e as Error).message);
+            setSemConta(!signup && /incorretos|incorrect/i.test((e as Error).message));
             setBusy(false);
           }
         }}
@@ -50,6 +52,11 @@ export function LoginForm({ next, github }: { next: string; github: boolean }) {
           <input id="password" type="password" required minLength={signup ? 8 : 1} autoComplete={signup ? 'new-password' : 'current-password'} className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
         {err && <span className="error" role="alert">{err}</span>}
+        {semConta && (
+          <button type="button" className="btn" onClick={() => { setMode('signup'); setErr(''); setSemConta(false); }}>
+            Ainda não tem conta? Criar uma com este e-mail
+          </button>
+        )}
         <button className="btn btn-primary btn-lg" disabled={busy}>{busy ? 'Aguarde…' : signup ? 'Criar conta' : 'Entrar'}</button>
       </form>
       {github && (

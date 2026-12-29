@@ -10,7 +10,7 @@ import { AbrirCriacao } from '@/components/AbrirCriacao';
 export const dynamic = 'force-dynamic';
 type P = { params: Promise<{ slug: string }> };
 
-const TIPO = { cerebro: 'Cérebro', vida: 'Vida por regras', mundo: 'Mundo' } as const;
+const TIPO = { cerebro: 'Cérebro', vida: 'Vida por regras', mundo: 'Mundo', llm: 'LLM' } as const;
 
 async function buscar(slug: string): Promise<BrainRow> {
   const u = await getUser();
