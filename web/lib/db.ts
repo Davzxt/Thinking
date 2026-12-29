@@ -30,7 +30,8 @@ export const sql =
     connect_timeout: 60,
     prepare: false,
     transform: { undefined: null },
-    ...(gatewayUrl() ? ({ socket: tunnel, ssl: false } as object) : {}),
+    // Site e banco na mesma máquina (vps/oracle.sh): conecta direto, sem dar a volta pela internet.
+    ...(gatewayUrl() && !process.env.DB_DIRETO ? ({ socket: tunnel, ssl: false } as object) : {}),
   });
 
 if (process.env.NODE_ENV !== 'production') globalForDb.__sql = sql;

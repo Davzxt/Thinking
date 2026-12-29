@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
+import { Cena } from '@/components/Cena';
 import { leaderboard, platformStats, activeChallenges, fmtScore } from '@/lib/queries';
 import { formatParams } from '@/lib/arch';
 
@@ -45,7 +46,9 @@ export default async function Home() {
           )}
         </div>
         <div className="hero-art">
-          <img src="/art/hero.webp" alt="Mão aberta segurando uma rede de neurônios" width={1200} height={960} style={{ width: '100%', height: '100%', objectFit: 'cover' }} fetchPriority="high" />
+          <Cena>
+            <img src="/art/hero.webp" alt="Mão aberta segurando uma rede de neurônios" width={1200} height={960} style={{ width: '100%', height: '100%', objectFit: 'cover' }} fetchPriority="high" />
+          </Cena>
         </div>
       </header>
 

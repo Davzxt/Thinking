@@ -31,6 +31,9 @@ Abrir o mapa|Open the map
 Invente as regras da vida|Invent the rules of life
 Quando sente fome, vai até a comida. Quando está cheio, se divide. Você escreve a lista e vê no que dá.|When hungry, go to the food. When full, split in two. You write the list and see what happens.
 Abrir a vida|Open life
+Agora é a sua vez|Now it's your turn
+Mundo da criatura em 3D. Arraste para girar.|The creature's world in 3D. Drag to rotate.
+O 3D estava pesado neste aparelho, então voltei para o desenho simples.|3D was heavy on this device, so I switched back to the simple drawing.
 Um desafio por dia|One challenge a day
 Igual para o mundo inteiro. Vence o menor cérebro que passar na prova secreta.|The same for the whole world. The smallest brain that passes the secret test wins.
 Ver o de hoje|See today's
