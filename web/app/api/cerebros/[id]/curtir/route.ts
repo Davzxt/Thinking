@@ -1,4 +1,5 @@
 import { sql } from '@/lib/db';
+import { prontoBanco } from '@/lib/banco-cerebros';
 import { requireUser } from '@/lib/auth';
 import { assertSameOrigin, json, rateLimit, route } from '@/lib/http';
 import { verCerebro } from '@/lib/cerebros';
@@ -6,6 +7,7 @@ import { verCerebro } from '@/lib/cerebros';
 type Ctx = { params: Promise<{ id: string }> };
 
 export const POST = route(async (req: Request, ctx: Ctx) => {
+  await prontoBanco();
   assertSameOrigin(req);
   const u = await requireUser();
   await rateLimit(`brain:like:${u.id}`, 300, 3600);
@@ -19,6 +21,7 @@ export const POST = route(async (req: Request, ctx: Ctx) => {
 });
 
 export const DELETE = route(async (req: Request, ctx: Ctx) => {
+  await prontoBanco();
   assertSameOrigin(req);
   const u = await requireUser();
   const b = await verCerebro((await ctx.params).id, u.id);

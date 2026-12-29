@@ -12,19 +12,28 @@ export async function SiteHeader() {
           <Logo />
         </Link>
         <div className="links">
-          <a href="/cerebros">Cérebros</a>
-          <Link href="/explorar">Explorar</Link>
-          <Link href="/placar">Placar</Link>
-          <Link href="/datasets">Datasets</Link>
-          <Link href="/precos">Preços</Link>
-          <Link href="/docs">Docs</Link>
+          <a href="/#laboratorio">Laboratório</a>
+          <a href="/#llm">LLM</a>
+          <a href="/#desafio">Desafio</a>
+          <a href="/#explorar">Explorar</a>
+          <details className="menu-site">
+            <summary>Avançado</summary>
+            <div>
+              <Link href="/arquiteturas">Arquiteturas</Link>
+              <Link href="/explorar">Arquiteturas da comunidade</Link>
+              <Link href="/placar">Placar de arquiteturas</Link>
+              <Link href="/datasets">Datasets</Link>
+              <Link href="/docs">Documentação</Link>
+              <Link href="/precos">Preços</Link>
+            </div>
+          </details>
           <BotaoLingua />
           {user ? (
             <Link href="/app" className="btn btn-primary">Abrir o app</Link>
           ) : (
             <>
               <Link href="/entrar">Entrar</Link>
-              <Link href="/entrar?next=/app/lab" className="btn btn-primary">Criar minha IA</Link>
+              <Link href="/entrar?modo=criar" className="btn btn-primary">Criar conta</Link>
             </>
           )}
         </div>
@@ -44,7 +53,8 @@ export function SiteFooter() {
         <div className="row" style={{ '--gap': '24px', alignItems: 'flex-start' } as React.CSSProperties}>
           <div className="stack" style={{ '--gap': '8px' } as React.CSSProperties}>
             <strong style={{ color: 'var(--ink)' }}>Produto</strong>
-            <a href="/cerebros">Cérebros</a>
+            <a href="/">Cérebros</a>
+            <a href="/#llm">LLM</a>
             <Link href="/explorar">Explorar</Link>
             <Link href="/placar">Placar</Link>
             <Link href="/datasets">Datasets</Link>

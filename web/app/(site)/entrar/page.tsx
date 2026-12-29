@@ -11,17 +11,17 @@ const ERROS: Record<string, string> = {
   email: 'Seu GitHub não tem um e-mail verificado. Entre com e-mail e senha.',
 };
 
-export default async function Entrar({ searchParams }: { searchParams: Promise<{ next?: string; erro?: string }> }) {
+export default async function Entrar({ searchParams }: { searchParams: Promise<{ next?: string; erro?: string; modo?: string }> }) {
   const sp = await searchParams;
-  const next = sp.next?.startsWith('/') && !sp.next.startsWith('//') ? sp.next : '/app';
+  const next = sp.next?.startsWith('/') && !sp.next.startsWith('//') ? sp.next : '/';
   if (await getUser()) redirect(next);
   return (
     <div className="wrap row" style={{ '--gap': '48px', padding: '32px clamp(20px,5vw,64px) 96px', alignItems: 'center' } as React.CSSProperties}>
       <div className="stack" style={{ flex: '1 1 380px', maxWidth: 460, '--gap': '24px' } as React.CSSProperties}>
-        <h1 className="display h2">Entre para começar a construir.</h1>
-        <p className="lead">Entre com seu e-mail e senha, ou crie uma conta em poucos segundos.</p>
+        <h1 className="display h2">Sua conta na Thinking.</h1>
+        <p className="lead">Com uma conta você publica, entra no placar e recebe curtidas. Para treinar, não precisa.</p>
         {sp.erro && ERROS[sp.erro] && <div className="notice notice-warn" role="alert">{ERROS[sp.erro]}</div>}
-        <LoginForm next={next} github={!!process.env.GITHUB_CLIENT_ID} />
+        <LoginForm next={next} github={!!process.env.GITHUB_CLIENT_ID} inicio={sp.modo === 'criar' ? 'signup' : 'login'} />
         <p className="small muted">
           Ao entrar, você concorda com os <a href="/termos">Termos de uso</a> e a <a href="/privacidade">Política de privacidade</a>.
         </p>

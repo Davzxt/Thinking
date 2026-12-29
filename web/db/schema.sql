@@ -295,7 +295,7 @@ create table if not exists brains (
   id            uuid primary key default gen_random_uuid(),
   slug          text unique not null,
   owner_id      uuid not null references users(id) on delete cascade,
-  kind          text not null check (kind in ('cerebro','vida','mundo')),
+  kind          text not null,
   world         text not null default '',           -- em qual mundo o cérebro foi treinado
   name          text not null,
   description   text not null default '',
@@ -348,6 +348,16 @@ create table if not exists brain_records (
 );
 create index if not exists brain_records_rank on brain_records(board, size, created_at);
 create index if not exists brain_records_user on brain_records(user_id);
+
+alter table brains drop constraint if exists brains_kind_check;
+alter table brains add constraint brains_kind_check check (kind in ('cerebro','vida','mundo','llm'));
+
+-- Texto secreto de cada conjunto, usado para conferir as LLMs (baixado do Hugging Face pelo servidor)
+create table if not exists llm_provas (
+  ds         text primary key,
+  texto      text not null,
+  criado_em  timestamptz not null default now()
+);
 
 alter table reports drop constraint if exists reports_target_type_check;
 alter table reports add constraint reports_target_type_check

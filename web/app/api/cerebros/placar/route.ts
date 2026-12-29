@@ -1,14 +1,17 @@
 import { z } from 'zod';
 import Motor from '@/public/cerebros/motor.js';
 import { sql } from '@/lib/db';
+import { prontoBanco } from '@/lib/banco-cerebros';
 import { getUser, requireUser } from '@/lib/auth';
 import { assertSameOrigin, body, HttpError, json, rateLimit, route } from '@/lib/http';
 import { conferir, lerCerebro, quadroValido } from '@/lib/cerebros';
+import { conferirLLM, lerModelo, MAX_SURPRESA } from '@/lib/llm-prova';
 
 export const maxDuration = 30;
 
 // Ordem do placar: menor tamanho primeiro; no empate, quem chegou antes.
 export const GET = route(async (req: Request) => {
+  await prontoBanco();
   const p = new URL(req.url).searchParams;
   const quadro = p.get('quadro') ?? '';
   const q = quadroValido(quadro);
@@ -33,11 +36,20 @@ export const GET = route(async (req: Request) => {
 });
 
 export const POST = route(async (req: Request) => {
+  await prontoBanco();
   assertSameOrigin(req);
   const u = await requireUser();
   await rateLimit(`brain:record:${u.id}`, 60, 3600);
   const i = await body(req, z.object({ quadro: z.string().max(40), cerebro: z.unknown() }));
   const q = quadroValido(i.quadro);
+  if (q.tipo === 'llm') { // placar de LLMs: menor surpresa no texto secreto; no empate, quem chegou antes
+    const m = lerModelo(i.cerebro), bpc = await conferirLLM(m, q.mundo as never);
+    if (bpc > MAX_SURPRESA) return json({ aceito: false, nota: bpc, minimo: MAX_SURPRESA, llm: true });
+    const tam = Math.round(bpc * 1000), [ant] = await sql<{ size: number }[]>`select size from brain_records where board = ${i.quadro} and user_id = ${u.id}`;
+    await sql`insert into brain_records (board, user_id, data, size, neurons, links, score) values (${i.quadro}, ${u.id}, ${sql.json({ cfg: m.cfg, pesos: m.pesos, passos: m.passos } as never)}, ${tam}, ${m.cfg.camadas.length}, ${m.nPesos}, ${bpc})
+      on conflict (board, user_id) do update set data = excluded.data, size = excluded.size, neurons = excluded.neurons, links = excluded.links, score = excluded.score, created_at = now() where excluded.size < brain_records.size`;
+    return json({ aceito: true, nota: bpc, melhorou: !ant || tam < ant.size, llm: true });
+  }
   if (q.dia && q.dia !== Motor.hojeUTC()) throw new HttpError(409, 'Esse desafio já terminou. Atualize a página para ver o de hoje.');
   const c = lerCerebro(i.cerebro);
   const proibido = q.op ? Motor.podeNoDesafio(c.g, q.op) : '';

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { sql } from '@/lib/db';
+import { prontoBanco } from '@/lib/banco-cerebros';
 import { getUser, requireUser } from '@/lib/auth';
 import { assertSameOrigin, body, HttpError, json, rateLimit, route } from '@/lib/http';
 import { brainSelect, lerCriacao, novoSlug, TIPOS, UUID, verCerebro, type BrainRow } from '@/lib/cerebros';
@@ -7,6 +8,7 @@ import { brainSelect, lerCriacao, novoSlug, TIPOS, UUID, verCerebro, type BrainR
 export const maxDuration = 30;
 
 export const GET = route(async (req: Request) => {
+  await prontoBanco();
   const p = new URL(req.url).searchParams;
   const u = await getUser();
   const de = p.get('de') ?? '';
@@ -42,6 +44,7 @@ const novo = z.object({
 });
 
 export const POST = route(async (req: Request) => {
+  await prontoBanco();
   assertSameOrigin(req);
   const u = await requireUser();
   await rateLimit(`brain:create:${u.id}`, 60, 3600);
@@ -53,7 +56,7 @@ export const POST = route(async (req: Request) => {
     pai = await verCerebro(i.de, u.id).catch(() => null);
     if (pai && !pai.remixable && pai.owner_id !== u.id) throw new HttpError(403, 'O autor não liberou remix desta criação');
   }
-  const c = lerCriacao(i.tipo, i.mundo, i.dados);
+  const c = await lerCriacao(i.tipo, i.mundo, i.dados);
   const [b] = await sql<{ id: string; slug: string }[]>`
     insert into brains (slug, owner_id, kind, world, name, description, data, size, neurons, links, score, visibility, remixable, forked_from)
     values (${await novoSlug(i.nome)}, ${u.id}, ${i.tipo}, ${c.world}, ${i.nome}, ${i.descricao}, ${sql.json(c.data as never)}, ${c.size}, ${c.neurons}, ${c.links},

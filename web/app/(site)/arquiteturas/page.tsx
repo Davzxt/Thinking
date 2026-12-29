@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
+import { T } from '@/lib/lingua';
 import { Cena } from '@/components/Cena';
 import { leaderboard, platformStats, activeChallenges, fmtScore } from '@/lib/queries';
 import { formatParams } from '@/lib/arch';
@@ -14,6 +15,8 @@ const MODS = [
   { icon: 'video', t: 'Vídeo', d: 'Clipes curtos em baixa resolução.' },
   { icon: 'train', t: 'Séries temporais', d: 'Previsão de valores ao longo do tempo.' },
 ];
+
+export const generateMetadata = () => ({ title: T('Arquiteturas') });
 
 export default async function Home() {
   const [top, stats, challenges] = await Promise.all([

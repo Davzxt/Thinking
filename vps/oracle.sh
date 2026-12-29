@@ -119,7 +119,7 @@ server {
   server_name $DOM;
   client_max_body_size 2g;
   gzip on;
-  gzip_types text/css application/javascript text/javascript application/json image/svg+xml;
+  gzip_types text/plain text/css application/javascript text/javascript application/json image/svg+xml application/wasm;
   location /gw/ {
     proxy_pass http://127.0.0.1:$PORT/;
     proxy_http_version 1.1;
@@ -134,6 +134,9 @@ server {
 }
 NG
 fi
+# Quem digita só o IP cai no site, e não na página padrão do nginx
+printf 'server {\n  listen 80;\n  server_name %s;\n  return 301 https://%s$request_uri;\n}\n' "$IP" "$DOM" | $SUDO tee /etc/nginx/sites-available/thinking-ip >/dev/null
+$SUDO ln -sf /etc/nginx/sites-available/thinking-ip /etc/nginx/sites-enabled/thinking-ip
 $SUDO tee /etc/nginx/thinking-proxy.conf >/dev/null <<'NG'
 proxy_http_version 1.1;
 proxy_set_header Host $host;
@@ -143,7 +146,7 @@ proxy_set_header X-Forwarded-For $remote_addr;
 proxy_read_timeout 120s;
 NG
 $SUDO ln -sf /etc/nginx/sites-available/thinking /etc/nginx/sites-enabled/thinking
-$SUDO nginx -t || { echo "O nginx recusou a configuração (veja a linha acima). Os outros sites seguem como estavam."; $SUDO rm -f /etc/nginx/sites-enabled/thinking; exit 1; }
+$SUDO nginx -t || { echo "O nginx recusou a configuração (veja a linha acima). Os outros sites seguem como estavam."; $SUDO rm -f /etc/nginx/sites-enabled/thinking /etc/nginx/sites-enabled/thinking-ip; exit 1; }
 $SUDO systemctl enable -q nginx
 $SUDO systemctl reload-or-restart nginx
 # As imagens da Oracle vêm com um firewall próprio que só deixa passar o SSH.

@@ -32,6 +32,107 @@ Invente as regras da vida|Invent the rules of life
 Quando sente fome, vai até a comida. Quando está cheio, se divide. Você escreve a lista e vê no que dá.|When hungry, go to the food. When full, split in two. You write the list and see what happens.
 Abrir a vida|Open life
 Agora é a sua vez|Now it's your turn
+Mais|More
+Avançado|Advanced
+Arquiteturas|Architectures
+Arquiteturas da comunidade|Community architectures
+Placar de arquiteturas|Architecture leaderboard
+Documentação|Documentation
+Criar conta|Sign up
+Crie sua LLM|Make your own LLM
+Uma LLM de verdade, em miniatura: ela lê um texto e aprende a adivinhar a próxima letra. Treina aqui, no seu navegador.|A real LLM, in miniature: it reads a text and learns to guess the next letter. It trains right here, in your browser.
+Dados|Data
+Seu texto|Your text
+Cole aqui um texto que você pode usar (pelo menos 2000 letras)|Paste a text you are allowed to use (at least 2000 letters)
+Arquivo de texto|Text file
+Arquitetura|Architecture
+pesos|weights
+Treino|Training
+Começar do zero|Start from scratch
+Escolha os dados e a arquitetura, depois aperte Treinar.|Pick the data and the architecture, then press Train.
+bits por letra no texto guardado|bits per letter on held-out text
+passos|steps
+letras lidas|letters read
+passos por segundo|steps per second
+Azul escuro: texto que ela nunca leu. Mais baixo é melhor. Um palpite ao acaso dá perto de 6,6.|Dark blue: text it never read. Lower is better. A random guess scores about 6.6.
+Motor:|Engine:
+Escrita ao vivo:|Writing live:
+Escreva com ela|Write with it
+Começo|Start
+Letras:|Letters:
+Escrever|Write
+Leve e mostre|Take it and show it
+Enviar para o placar|Send to the leaderboard
+Baixar|Download
+Abrir arquivo|Open file
+Placar deste conjunto|Leaderboard for this dataset
+Ela é minúscula perto do ChatGPT: dezenas de milhares de pesos, contra centenas de bilhões. Aprende ortografia e o jeito do texto, não fatos. Textos do Hugging Face com licença de uso comercial; a amostra vem com a atribuição de cada conjunto.|It is tiny next to ChatGPT: tens of thousands of weights, against hundreds of billions. It learns spelling and the feel of the text, not facts. Texts from Hugging Face with commercial-use licenses; each sample carries its dataset's attribution.
+Wikipedia em português|Portuguese Wikipedia
+FineWeb-2 em português|FineWeb-2 in Portuguese
+Wikipedia em inglês|English Wikipedia
+FineWeb-Edu em inglês|FineWeb-Edu in English
+Meu texto|My text
+Cole ou abra um arquivo. Use só texto que você pode usar.|Paste or open a file. Only use text you are allowed to use.
+Amostra de cerca de 1,4 MB de|A sample of about 1.4 MB from
+Licença|License
+Colaboradores da Wikipedia|Wikipedia contributors
+Hugging Face (sujeito aos termos do Common Crawl)|Hugging Face (subject to Common Crawl's terms)
+Rápida (recomendada)|Fast (recommended)
+Transformer clássico|Classic Transformer
+Mais funda|Deeper
+Grande (PC forte)|Large (strong PC)
+Tipo da camada|Layer type
+Tirar camada|Remove layer
+Adicionar camada|Add layer
+Largura (números por letra):|Width (numbers per letter):
+Memória (letras que ela vê):|Memory (letters it sees):
+Cabeças de atenção:|Attention heads:
+Alcance da convolução:|Convolution reach:
+Atenção|Attention
+Convolução|Convolution
+Só MLP|MLP only
+Grande demais para publicar (limite de 500 mil pesos).|Too big to publish (limit of 500 thousand weights).
+A arquitetura mudou. Aperte "Começar do zero" para usar a nova.|The architecture changed. Press "Start from scratch" to use the new one.
+Os dados mudaram. Aperte "Começar do zero" para treinar com eles.|The data changed. Press "Start from scratch" to train on it.
+Baixando os dados...|Downloading the data...
+Não consegui baixar os dados.|Couldn't download the data.
+Parou:|Stopped:
+placa de vídeo (WebGL)|graphics card (WebGL)
+processador|processor
+O treino parou: erro no navegador.|Training stopped: browser error.
+O texto precisa ter pelo menos 2000 letras.|The text needs at least 2000 letters.
+O texto precisa ter pelo menos 2000 letras|The text needs at least 2000 letters
+Escolhendo o motor mais rápido deste aparelho...|Picking the fastest engine on this device...
+Pronta. Ela ainda não sabe nada.|Ready. It doesn't know anything yet.
+Treinando. Ela lê o texto e tenta adivinhar a próxima letra.|Training. It reads the text and tries to guess the next letter.
+Começou do zero com a nova arquitetura.|Started from scratch with the new architecture.
+Treine primeiro: aperte Treinar.|Train first: press Train.
+Modelo aberto. Você pode escrever com ele ou continuar o treino.|Model opened. You can write with it or keep training.
+Para publicar, treine com um dos conjuntos do Hugging Face: a nota é conferida nele.|To publish, train on one of the Hugging Face datasets: the score is checked on it.
+O placar usa os conjuntos do Hugging Face.|The leaderboard uses the Hugging Face datasets.
+O servidor está conferindo num texto secreto...|The server is checking it on a secret text...
+Sua última LLM foi aberta.|Your last LLM was opened.
+O treino continua em segundo plano.|Training continues in the background.
+Os pesos não combinam com a arquitetura|The weights don't match the architecture
+Publicar LLM|Publish LLM
+O servidor confere a nota num texto secreto antes de publicar.|The server checks the score on a secret text before publishing.
+Aceito:|Accepted:
+bits por letra no texto secreto.|bits per letter on the secret text.
+Seu recorde anterior era melhor e continua valendo.|Your previous record was better and still stands.
+bits por letra. Precisa ficar abaixo de|bits per letter. It must get below
+O placar aparece no site da Thinking.|The leaderboard shows on the Thinking site.
+Bits por letra|Bits per letter
+Pesos|Weights
+bits por letra|bits per letter
+bits por letra no texto secreto|bits per letter on the secret text
+passos de treino|training steps
+Camadas:|Layers:
+Amostra escrita por ela:|A sample it wrote:
+Abrir, escrever e continuar o treino|Open, write and keep training
+LLMs|LLMs
+LLM|LLM
+Crie sua LLM|Make your own LLM
+Pular guia|Skip
 Mundo da criatura em 3D. Arraste para girar.|The creature's world in 3D. Drag to rotate.
 O 3D estava pesado neste aparelho, então voltei para o desenho simples.|3D was heavy on this device, so I switched back to the simple drawing.
 Um desafio por dia|One challenge a day

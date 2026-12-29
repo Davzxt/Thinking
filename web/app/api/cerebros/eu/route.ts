@@ -1,9 +1,11 @@
 import { getUser } from '@/lib/auth';
 import { sql } from '@/lib/db';
+import { prontoBanco } from '@/lib/banco-cerebros';
 import { json, route } from '@/lib/http';
 
 // Quem está usando, com a sequência de dias no desafio (para o topo da página). Sem conta: { eu: null }.
 export const GET = route(async () => {
+  await prontoBanco();
   const u = await getUser();
   if (!u) return json({ eu: null });
   const dias = await sql<{ d: string }[]>`select substr(board, 5) as d from brain_records where user_id = ${u.id} and board like 'dia:%' order by board desc limit 400`;

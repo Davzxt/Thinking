@@ -60,7 +60,7 @@ export async function rateLimit(key: string, max: number, windowSec: number) {
       count = case when rate_limits.window_start < now() - make_interval(secs => ${windowSec}) then 1 else rate_limits.count + 1 end,
       window_start = case when rate_limits.window_start < now() - make_interval(secs => ${windowSec}) then now() else rate_limits.window_start end
     returning count`;
-  if (row.count > max) throw new HttpError(429, 'Muitas tentativas. Espere um pouco e tente de novo.');
+  if (row.count > max) throw new HttpError(429, key.startsWith('signup:') ? 'Já foram criadas 3 contas desta internet hoje. Use "Já tenho conta" ou tente amanhã.' : 'Muitas tentativas. Espere um pouco e tente de novo.');
 }
 
 export async function audit(actorId: string | null, action: string, target: string | null, data: object = {}, ip?: string) {

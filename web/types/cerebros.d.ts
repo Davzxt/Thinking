@@ -18,6 +18,15 @@ declare module '@/public/cerebros/motor.js' {
   };
   export default Motor;
 }
+declare module '@/public/cerebros/llm.js' {
+  export type Cfg = { dim: number; ctx: number; cab: number; camadas: string[]; kern: number; mult: number; ativ: string; lr: number; lote: number; letras: string };
+  const LLM: { limpaCfg(c: unknown): Cfg; contaPesos(c: Cfg, V: number): number };
+  export default LLM;
+}
+declare module '@/public/cerebros/llm-ref.js' {
+  const R: { surpresa(d: { cfg: unknown; pesos: unknown }, texto: string, max?: number, prazo?: number): { bpc: number; letras: number; pesos: number } };
+  export default R;
+}
 declare module '@/public/cerebros/vida.js' {
   const Vida: { limpa(v: unknown): { especies: unknown[] } };
   export default Vida;

@@ -1,5 +1,19 @@
 // Dicionário português → inglês. Uma frase por linha: português|inglês.
 const TEXTO = `
+Laboratório|Lab
+LLM|LLM
+Desafio|Challenge
+Avançado|Advanced
+Arquiteturas|Architectures
+Arquiteturas da comunidade|Community architectures
+Placar de arquiteturas|Architecture leaderboard
+Criar conta|Sign up
+Já tenho conta|I have an account
+Entrar ou criar conta|Sign in or sign up
+Sua conta na Thinking.|Your Thinking account.
+Com uma conta você publica, entra no placar e recebe curtidas. Para treinar, não precisa.|With an account you can publish, join the leaderboard and get likes. You don't need one to train.
+Ainda não tem conta? Criar uma com este e-mail|No account yet? Create one with this email
+Já foram criadas 3 contas desta internet hoje. Use "Já tenho conta" ou tente amanhã.|3 accounts were already created from this connection today. Use "I have an account" or try tomorrow.
 Pular para o conteúdo|Skip to content
 Thinking: invente a arquitetura de IA que vai superar as de hoje|Thinking: invent the AI architecture that beats today's
 Monte arquiteturas de IA do zero, treine no seu PC com datasets liberados para uso comercial e compare seu resultado no placar da comunidade.|Build AI architectures from scratch, train on your own PC with datasets cleared for commercial use and compare your result on the community leaderboard.

@@ -2,7 +2,7 @@
 // Nunca guarda respostas da API nem páginas com dados da conta.
 const VERSION = 'tk-v3';
 const SHELL = ['/offline', '/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
-const CEREBROS = ['/cerebros', ...['estilo.css', 'ingles.js', 'motor.js', 'treina.js', 'desenho.js', 'vida.js', 'exporta.js', 'app.js', 'mundos.js', 'comunidade.js', 'dados.js', 'capa.js', 'cena.js', 'lib/three.module.min.js', 'lib/three.core.min.js', 'neuronio.webp', 'rede.webp', 'camadas.webp', 'fontes/fraunces-latin-opsz-normal.woff2', 'fontes/hanken-grotesk-latin-wght-normal.woff2', 'fontes/jetbrains-mono-latin-wght-normal.woff2'].map((f) => '/cerebros/' + f)];
+const CEREBROS = ['/', '/cerebros', ...['estilo.css', 'ingles.js', 'motor.js', 'treina.js', 'desenho.js', 'vida.js', 'exporta.js', 'app.js', 'mundos.js', 'comunidade.js', 'dados.js', 'capa.js', 'cena.js', 'lib/three.module.min.js', 'lib/three.core.min.js', 'neuronio.webp', 'rede.webp', 'camadas.webp', 'fontes/fraunces-latin-opsz-normal.woff2', 'fontes/hanken-grotesk-latin-wght-normal.woff2', 'fontes/jetbrains-mono-latin-wght-normal.woff2'].map((f) => '/cerebros/' + f)];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL).then(() => c.addAll(CEREBROS).catch(() => {}))).then(() => self.skipWaiting()));
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (e) => {
   }
 
   // Cérebros: funcionam sem internet. Primeiro a rede, depois a cópia guardada.
-  if (url.pathname === '/cerebros' || url.pathname.startsWith('/cerebros/')) {
+  if (url.pathname === '/' || url.pathname === '/cerebros' || url.pathname.startsWith('/cerebros/')) {
     e.respondWith(
       fetch(req)
         .then((res) => {

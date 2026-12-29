@@ -228,3 +228,16 @@ input[type='checkbox'] { accent-color: var(--cobalt); width: 18px; height: 18px;
   }
 }
 @media (prefers-reduced-motion: reduce) { .step-card:hover, .feature:hover, a.card-line:hover { transform: none; } }
+
+/* Menu "Avançado" */
+.menu-site { position: relative; }
+.menu-site summary { list-style: none; cursor: pointer; font-size: 16px; }
+.menu-site summary::-webkit-details-marker { display: none; }
+.menu-site summary::after { content: ""; display: inline-block; width: .45em; height: .45em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-3px); margin-left: 8px; }
+.menu-site > div { position: absolute; top: calc(100% + 10px); right: 0; min-width: 250px; background: var(--ivory); border: 1.5px solid var(--ink); border-radius: 18px; padding: 8px; display: grid; z-index: 30; box-shadow: 0 12px 30px rgba(20,22,31,.14); }
+.menu-site > div a { padding: 10px 14px; border-radius: 12px; color: var(--ink); text-decoration: none; }
+.menu-site > div a:hover { background: var(--sand); }
+/* Entrar: duas abas grandes */
+.abas-conta { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px; gap: 4px; }
+.abas-conta button { min-height: 48px; border-radius: 999px; border: 0; background: transparent; font-weight: 600; font-size: 16px; cursor: pointer; }
+.abas-conta button[aria-pressed='true'] { background: var(--ink); color: var(--ivory); }

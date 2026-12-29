@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { sql } from '@/lib/db';
+import { prontoBanco } from '@/lib/banco-cerebros';
 import { getUser, requireUser } from '@/lib/auth';
 import { assertSameOrigin, body, json, rateLimit, route } from '@/lib/http';
 import { brainSelect, lerCriacao, meuCerebro, verCerebro, type BrainRow } from '@/lib/cerebros';
@@ -8,6 +9,7 @@ export const maxDuration = 30;
 type Ctx = { params: Promise<{ id: string }> };
 
 export const GET = route(async (_req: Request, ctx: Ctx) => {
+  await prontoBanco();
   const u = await getUser();
   const b = await verCerebro((await ctx.params).id, u?.id ?? null);
   const [remixes, comentarios] = await Promise.all([
@@ -29,12 +31,13 @@ const mudar = z.object({
 });
 
 export const PATCH = route(async (req: Request, ctx: Ctx) => {
+  await prontoBanco();
   assertSameOrigin(req);
   const u = await requireUser();
   await rateLimit(`brain:update:${u.id}`, 200, 3600);
   const b = await meuCerebro((await ctx.params).id, u.id);
   const i = await body(req, mudar);
-  const c = i.dados !== undefined ? lerCriacao(b.kind, i.mundo ?? b.world, i.dados) : null;
+  const c = i.dados !== undefined ? await lerCriacao(b.kind, i.mundo ?? b.world, i.dados) : null;
   await sql`update brains set name = ${i.nome ?? b.name}, description = ${i.descricao ?? b.description}, remixable = ${i.remix ?? b.remixable},
     visibility = ${i.publico === undefined ? b.visibility : i.publico ? 'public' : 'private'}, updated_at = now()
     ${c ? sql`, data = ${sql.json(c.data as never)}, world = ${c.world}, size = ${c.size}, neurons = ${c.neurons}, links = ${c.links}, score = ${c.score}` : sql``}
@@ -43,6 +46,7 @@ export const PATCH = route(async (req: Request, ctx: Ctx) => {
 });
 
 export const DELETE = route(async (req: Request, ctx: Ctx) => {
+  await prontoBanco();
   assertSameOrigin(req);
   const u = await requireUser();
   const b = await meuCerebro((await ctx.params).id, u.id);

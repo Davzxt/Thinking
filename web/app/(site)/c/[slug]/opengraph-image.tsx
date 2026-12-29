@@ -15,7 +15,7 @@ export default async function Imagem({ params }: { params: Promise<{ slug: strin
   const xs = nos.map((n) => n.x), ys = nos.map((n) => n.y);
   const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0 || 1, h = Math.max(...ys) - y0 || 1;
   const p = new Map(nos.map((n) => [n.id, { x: 40 + ((n.x - x0) / w) * 440, y: 40 + ((n.y - y0) / h) * 420, k: n.k }]));
-  const dado = b?.kind === 'cerebro' ? `${b.neurons} ${b.neurons === 1 ? 'neuron' : 'neurons'}, size ${b.size}` : b?.kind === 'mundo' ? 'A world to train brains in' : 'Life by rules';
+  const dado = b?.kind === 'cerebro' ? `${b.neurons} ${b.neurons === 1 ? 'neuron' : 'neurons'}, size ${b.size}` : b?.kind === 'llm' ? `A tiny language model · ${Math.round(b.size / 1000)}k weights` : b?.kind === 'mundo' ? 'A world to train brains in' : 'Life by rules';
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', background: '#fbf8ef', color: '#14161f' }}>

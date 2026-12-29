@@ -1,9 +1,11 @@
 import { sql } from '@/lib/db';
+import { prontoBanco } from '@/lib/banco-cerebros';
 import { requireUser } from '@/lib/auth';
 import { json, route } from '@/lib/http';
 
 // Avisos montados na hora: curtidas, comentários, remixes e seguidores dos últimos 30 dias.
 export const GET = route(async () => {
+  await prontoBanco();
   const u = await requireUser();
   const items = await sql`
     select * from (
