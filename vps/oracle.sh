@@ -109,11 +109,12 @@ $SUDO tee /etc/nginx/conf.d/thinking-limites.conf >/dev/null <<'NG'
 limit_req_zone $binary_remote_addr zone=thinking_api:10m rate=20r/s;
 map $http_upgrade $thinking_conexao { default upgrade; '' close; }
 NG
+IP6=""; [ -s /proc/net/if_inet6 ] && IP6="listen [::]:80;"
 if [ ! -f /etc/nginx/sites-available/thinking ] || [ "$ANTES" != "$DOM" ]; then
 $SUDO tee /etc/nginx/sites-available/thinking >/dev/null <<NG
 server {
   listen 80;
-  listen [::]:80;
+  $IP6
   server_name $DOM;
   client_max_body_size 2g;
   gzip on;
@@ -141,7 +142,9 @@ proxy_set_header X-Forwarded-For $remote_addr;
 proxy_read_timeout 120s;
 NG
 $SUDO ln -sf /etc/nginx/sites-available/thinking /etc/nginx/sites-enabled/thinking
-$SUDO nginx -t && $SUDO systemctl reload nginx
+$SUDO nginx -t || { echo "O nginx recusou a configuração (veja a linha acima). Os outros sites seguem como estavam."; $SUDO rm -f /etc/nginx/sites-enabled/thinking; exit 1; }
+$SUDO systemctl enable -q nginx
+$SUDO systemctl reload-or-restart nginx
 # As imagens da Oracle vêm com um firewall próprio que só deixa passar o SSH.
 for P in 80 443; do
   $SUDO iptables -C INPUT -p tcp --dport $P -j ACCEPT 2>/dev/null || $SUDO iptables -I INPUT 1 -p tcp --dport $P -j ACCEPT 2>/dev/null || true
