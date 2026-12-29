@@ -65,7 +65,8 @@ if [ "$(echo "select 1 from pg_database where datname='thinking'" | pg "")" = "1
 else echo "create database thinking owner thinking;" | pg ""; fi
 echo "create extension if not exists pgcrypto;" | pg "-d thinking"
 psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f web/db/schema.sql 2>/dev/null
-psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f vps/seed.sql >/dev/null
+# Dados iniciais só em banco novo.
+[ "$(psql "$DATABASE_URL" -qAt -c "select count(*) from datasets")" != "0" ] || psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -1 -f vps/seed.sql >/dev/null
 echo "insert into workers (name, token_hash) values ('vps-1', '$(printf %s "$THINKING_WORKER_TOKEN" | sha256sum | cut -d' ' -f1)') on conflict (name) do update set token_hash = excluded.token_hash, enabled = true;" | psql "$DATABASE_URL" -q
 
 dizer "5/8 site (demora alguns minutos)"
