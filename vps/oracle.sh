@@ -46,6 +46,7 @@ if [ ! -f .env ]; then
       echo "DATABASE_URL=postgres://thinking:$(rand)@127.0.0.1:5432/thinking"; echo "THINKING_WORKER_TOKEN=thw_$(rand)"; echo "PORT=8787"; } > .env )
 fi
 grep -q '^THINKING_URL=' .env && sed -i "s#^THINKING_URL=.*#THINKING_URL=https://$DOM#" .env || echo "THINKING_URL=https://$DOM" >> .env
+grep -q '^GATEWAY_HOST=' .env || echo "GATEWAY_HOST=127.0.0.1" >> .env  # só o nginx fala com ele
 set -a; . ./.env; set +a
 ( umask 077
   { echo "NODE_ENV=production"; echo "HOSTNAME=127.0.0.1"; echo "DB_DIRETO=1"

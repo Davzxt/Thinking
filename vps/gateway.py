@@ -121,4 +121,4 @@ def make_app():
 
 
 if __name__ == "__main__":
-    web.run_app(make_app(), host="0.0.0.0", port=int(os.environ.get("PORT", 8787)), access_log=None)
+    web.run_app(make_app(), host=os.environ.get("GATEWAY_HOST", "0.0.0.0"), port=int(os.environ.get("PORT", 8787)), access_log=None)
