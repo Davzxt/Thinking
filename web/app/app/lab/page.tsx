@@ -1,3 +1,4 @@
+import { T } from '@/lib/lingua';
 import Link from 'next/link';
 import { sql } from '@/lib/db';
 import { requirePageUser } from '@/lib/auth';
@@ -5,7 +6,7 @@ import { ARCH_SELECT, type ArchRow } from '@/lib/archs';
 import { TEMPLATES, estimate, formatParams, MODALITY_LABEL } from '@/lib/arch';
 import { ArchCard } from '@/components/ArchCard';
 
-export const metadata = { title: 'Laboratório' };
+export const generateMetadata = () => ({ title: T('Laboratório') });
 
 export default async function Lab() {
   const user = await requirePageUser('/app/lab');

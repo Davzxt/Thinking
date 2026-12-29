@@ -1,8 +1,9 @@
+import { T } from '@/lib/lingua';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Icon } from '@/components/Icon';
 
-export const metadata: Metadata = { title: 'Preços' };
+export const generateMetadata = () => ({ title: T('Preços') });
 
 const PLANS = [
   { name: 'Grátis', price: 'R$ 0', note: 'para todo mundo', cta: 'Começar', href: '/entrar?next=/app/lab', primary: true,

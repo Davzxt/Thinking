@@ -1,4 +1,5 @@
 'use client';
+import { local, T } from '@/lib/lingua';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/client';
@@ -89,10 +90,10 @@ export function Comments({ archId, initial, loggedIn }: { archId: string; initia
         <div key={c.id} className="card-line stack" style={{ '--gap': '6px' } as React.CSSProperties}>
           <div className="row small">
             <a href={`/u/${c.handle}`}><strong>{c.name || c.handle}</strong></a>
-            <span className="muted">@{c.handle} · {new Date(c.created_at).toLocaleDateString('pt-BR')}</span>
+            <span className="muted">@{c.handle} · {new Date(c.created_at).toLocaleDateString(local())}</span>
             <ReportLink type="comment" id={c.id} loggedIn={loggedIn} />
           </div>
-          <p style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{c.body}</p>
+          <p translate="no" style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{c.body}</p>
         </div>
       ))}
       {loggedIn ? (
@@ -136,7 +137,7 @@ export function ReportLink({ type, id, loggedIn }: { type: 'architecture' | 'com
       className="small"
       style={{ background: 'none', border: 0, color: 'var(--ink-3)', cursor: 'pointer', textDecoration: 'underline', padding: 0, minHeight: 24 }}
       onClick={async () => {
-        const reason = prompt('O que há de errado? (a equipe vai revisar)');
+        const reason = prompt(T('O que há de errado? (a equipe vai revisar)'));
         if (!reason) return;
         await api('/api/reports', { method: 'POST', json: { target_type: type, target_id: id, reason } });
         setDone(true);

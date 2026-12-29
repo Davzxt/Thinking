@@ -1,9 +1,10 @@
+import { T } from '@/lib/lingua';
 import { requirePageUser } from '@/lib/auth';
 import { getOwnArch } from '@/lib/archs';
 import { ArchEditor } from '@/components/ArchEditor';
 import { notFound } from 'next/navigation';
 
-export const metadata = { title: 'Editor' };
+export const generateMetadata = () => ({ title: T('Editor') });
 
 export default async function Editar({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

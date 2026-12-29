@@ -13,3 +13,5 @@ __pycache__/
 web/next-env.d.ts
 worker/PAUSAR
 worker/worker.config.json
+.dominio
+web/.env.production.local

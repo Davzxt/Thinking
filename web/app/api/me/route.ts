@@ -6,13 +6,16 @@ import { assertSameOrigin, audit, body, HttpError, json, route } from '@/lib/htt
 // Exportar dados (LGPD)
 export const GET = route(async () => {
   const u = await requireUser();
-  const [archs, comments, jobs, devices] = await Promise.all([
+  const [archs, comments, jobs, devices, brains, brainComments, brainRecords] = await Promise.all([
     sql`select slug, name, description, config, visibility, created_at from architectures where owner_id = ${u.id}`,
     sql`select body, created_at from comments where author_id = ${u.id}`,
     sql`select kind, status, params, result, created_at from jobs where user_id = ${u.id}`,
     sql`select name, created_at, last_seen from devices where user_id = ${u.id}`,
+    sql`select slug, kind, world, name, description, data, visibility, created_at from brains where owner_id = ${u.id}`,
+    sql`select body, created_at from brain_comments where author_id = ${u.id}`,
+    sql`select board, data, size, score, created_at from brain_records where user_id = ${u.id}`,
   ]);
-  return new Response(JSON.stringify({ user: u, architectures: archs, comments, jobs, devices }, null, 2), {
+  return new Response(JSON.stringify({ user: u, architectures: archs, comments, jobs, devices, brains, brainComments, brainRecords }, null, 2), {
     headers: { 'Content-Type': 'application/json', 'Content-Disposition': 'attachment; filename="meus-dados-thinking.json"' },
   });
 });

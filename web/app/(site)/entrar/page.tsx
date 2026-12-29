@@ -1,9 +1,10 @@
+import { T } from '@/lib/lingua';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { getUser } from '@/lib/auth';
 import { LoginForm } from '@/components/LoginForm';
 
-export const metadata: Metadata = { title: 'Entrar', robots: { index: false } };
+export const generateMetadata = () => ({ title: T('Entrar'), robots: { index: false } });
 
 const ERROS: Record<string, string> = {
   github: 'Não deu para entrar com o GitHub agora. Tente com e-mail e senha.',

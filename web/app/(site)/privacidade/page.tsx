@@ -1,5 +1,6 @@
+import { T } from '@/lib/lingua';
 import type { Metadata } from 'next';
-export const metadata: Metadata = { title: 'Privacidade' };
+export const generateMetadata = () => ({ title: T('Privacidade') });
 
 export default function Privacidade() {
   return (
@@ -20,7 +21,7 @@ export default function Privacidade() {
         <h2>Seus direitos</h2>
         <p>Em Conta você pode baixar todos os seus dados e apagar sua conta. Para outras solicitações, escreva para [E-MAIL DO ENCARREGADO].</p>
         <h2>Cookies</h2>
-        <p>Usamos um único cookie de sessão, necessário para manter você conectado. Não usamos cookies de anúncio.</p>
+        <p>Usamos um cookie de sessão, necessário para manter você conectado, e um que guarda o idioma escolhido. Não usamos cookies de anúncio.</p>
       </article>
     </div>
   );

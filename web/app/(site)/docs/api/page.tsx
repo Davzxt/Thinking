@@ -1,6 +1,7 @@
+import { T } from '@/lib/lingua';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = { title: 'API e workers' };
+export const generateMetadata = () => ({ title: T('API e workers') });
 
 export default function ApiDocs() {
   return (

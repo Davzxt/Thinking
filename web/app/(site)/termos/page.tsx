@@ -1,5 +1,6 @@
+import { T } from '@/lib/lingua';
 import type { Metadata } from 'next';
-export const metadata: Metadata = { title: 'Termos de uso' };
+export const generateMetadata = () => ({ title: T('Termos de uso') });
 
 export default function Termos() {
   return (

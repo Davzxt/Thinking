@@ -1,3 +1,4 @@
+import { T } from '@/lib/lingua';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { sql } from '@/lib/db';
@@ -5,7 +6,7 @@ import { ARCH_SELECT, type ArchRow } from '@/lib/archs';
 import { MODALITIES, MODALITY_LABEL } from '@/lib/arch';
 import { ArchCard } from '@/components/ArchCard';
 
-export const metadata: Metadata = { title: 'Explorar arquiteturas' };
+export const generateMetadata = () => ({ title: T('Explorar arquiteturas') });
 export const dynamic = 'force-dynamic';
 
 export default async function Explorar({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {

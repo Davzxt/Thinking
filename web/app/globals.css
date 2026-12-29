@@ -210,3 +210,21 @@ input[type='checkbox'] { accent-color: var(--cobalt); width: 18px; height: 18px;
   .tk-arcs, .tk-dot { animation: none !important; }
   * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* Página inicial: cena 3D e movimento */
+.cena { position: relative; width: 100%; height: 100%; }
+.cena canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .5s; }
+.hero .h1 { font-size: clamp(48px, 7vw, 104px); line-height: .98; letter-spacing: -.04em; text-wrap: balance; }
+.hero-art { aspect-ratio: 1; background: transparent; overflow: visible; }
+.section .h2 { text-wrap: balance; letter-spacing: -.03em; }
+.step-card, .feature, .card-line { transition: transform .35s cubic-bezier(.16, 1, .3, 1), background-color .2s; }
+.step-card:hover, .feature:hover, a.card-line:hover { transform: translateY(-6px); }
+.btn { transition: background .2s, color .2s, border-color .2s, transform .25s cubic-bezier(.16, 1, .3, 1); }
+.btn:active { transform: scale(.96); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section > .h2, .section .step-card, .section .feature { animation: sobe linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    @keyframes sobe { from { transform: translateY(48px); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .step-card:hover, .feature:hover, a.card-line:hover { transform: none; } }

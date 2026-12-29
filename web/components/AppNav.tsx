@@ -26,6 +26,7 @@ export function SideNav({ admin }: { admin: boolean }) {
           <Icon name={i.icon} /> {i.label}
         </Link>
       ))}
+      <a href="/cerebros" className="nav-link"><Icon name="fork" /> Cérebros</a>
       <Link href="/explorar" className="nav-link"><Icon name="star" /> Explorar</Link>
       <Link href="/placar" className="nav-link"><Icon name="trophy" /> Placar</Link>
     </nav>

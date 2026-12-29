@@ -1,3 +1,4 @@
+import { local, T } from '@/lib/lingua';
 import Link from 'next/link';
 import { sql } from '@/lib/db';
 import { requirePageUser } from '@/lib/auth';
@@ -8,7 +9,7 @@ import { Avatar } from '@/components/Avatar';
 import { JobStatus } from '@/components/JobStatus';
 import { quotaLeft } from '@/lib/local';
 
-export const metadata = { title: 'Painel' };
+export const generateMetadata = () => ({ title: T('Painel') });
 
 const VERB: Record<string, string> = { created: 'criou', forked: 'fez fork de', starred: 'deu estrela em', trained: 'treinou', commented: 'comentou em', published: 'publicou' };
 
@@ -77,7 +78,7 @@ export default async function Painel() {
         <aside className="stack" style={{ flex: '1 1 300px', '--gap': '24px' } as React.CSSProperties}>
           {challenges.map((c) => (
             <div key={c.id} className="card-soft stack" style={{ '--gap': '10px' } as React.CSSProperties}>
-              <span className="eyebrow">Desafio · até {new Date(c.ends_at).toLocaleDateString('pt-BR')}</span>
+              <span className="eyebrow">Desafio · até {new Date(c.ends_at).toLocaleDateString(local())}</span>
               <strong style={{ fontFamily: 'var(--f-display)', fontWeight: 400, fontSize: 22 }}>{c.title}</strong>
               <span className="small muted">{c.prize}</span>
               <Link href={`/app/comunidade#${c.slug}`} className="btn btn-sm" style={{ alignSelf: 'flex-start' }}>Participar</Link>

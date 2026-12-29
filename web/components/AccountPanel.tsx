@@ -1,4 +1,5 @@
 'use client';
+import { local } from '@/lib/lingua';
 import { useState } from 'react';
 import { api } from '@/lib/client';
 
@@ -57,7 +58,7 @@ export function AccountPanel({ user, devices: initial, localSecondsLeft }: Props
         {devices.length === 0 && <p className="muted" style={{ margin: 0 }}>Nenhum aparelho ligado.</p>}
         {devices.map((d) => (
           <div key={d.id} className="row between">
-            <span><strong>{d.name}</strong> <span className="small muted">{d.lastSeen ? `usado em ${new Date(d.lastSeen).toLocaleDateString('pt-BR')}` : 'ainda não usado'}</span></span>
+            <span><strong>{d.name}</strong> <span className="small muted">{d.lastSeen ? `usado em ${new Date(d.lastSeen).toLocaleDateString(local())}` : 'ainda não usado'}</span></span>
             <button type="button" className="btn btn-sm btn-danger" onClick={async () => { await api(`/api/local/devices/${d.id}`, { method: 'DELETE' }); setDevices(devices.filter((x) => x.id !== d.id)); }}>Remover</button>
           </div>
         ))}

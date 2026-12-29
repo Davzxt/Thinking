@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
+import { Cena } from '@/components/Cena';
 import { leaderboard, platformStats, activeChallenges, fmtScore } from '@/lib/queries';
 import { formatParams } from '@/lib/arch';
 
@@ -45,9 +46,24 @@ export default async function Home() {
           )}
         </div>
         <div className="hero-art">
-          <img src="/art/hero.webp" alt="Mão aberta segurando uma rede de neurônios" width={1200} height={960} style={{ width: '100%', height: '100%', objectFit: 'cover' }} fetchPriority="high" />
+          <Cena>
+            <img src="/art/hero.webp" alt="Mão aberta segurando uma rede de neurônios" width={1200} height={960} style={{ width: '100%', height: '100%', objectFit: 'cover' }} fetchPriority="high" />
+          </Cena>
         </div>
       </header>
+
+      <section className="card-cobalt row" style={{ '--gap': '40px', alignItems: 'center', marginBottom: 72 } as React.CSSProperties}>
+        <div className="stack" style={{ flex: '1 1 420px', '--gap': '20px' } as React.CSSProperties}>
+          <h2 className="display h2">Nunca mexeu com IA? Monte um cérebro.</h2>
+          <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, color: 'var(--cobalt-soft)' }}>
+            Puxe neurônios, ligue do seu jeito e veja uma criatura aprender em segundos, no próprio navegador. Todo dia tem um desafio igual para o mundo inteiro.
+          </p>
+          <a href="/cerebros" className="btn btn-light" style={{ alignSelf: 'flex-start' }}>Abrir os Cérebros</a>
+        </div>
+        <div style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center' }}>
+          <img src="/cerebros/rede.webp" alt="Mão segurando uma rede de neurônios" width={1402} height={1122} style={{ width: '100%', maxWidth: 420, height: 'auto', borderRadius: 28 }} loading="lazy" />
+        </div>
+      </section>
 
       <section id="como" className="section section-top stack" style={{ '--gap': '40px' } as React.CSSProperties}>
         <h2 className="display h2" style={{ maxWidth: 760 }}>Do primeiro neurônio ao topo do placar, em quatro passos.</h2>

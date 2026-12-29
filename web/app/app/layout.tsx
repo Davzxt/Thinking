@@ -5,6 +5,7 @@ import { Logo } from '@/components/Logo';
 import { BottomNav, SideNav } from '@/components/AppNav';
 import { Avatar } from '@/components/Avatar';
 import { Icon } from '@/components/Icon';
+import { BotaoLingua } from '@/components/BotaoLingua';
 import { quotaLeft } from '@/lib/local';
 
 export const metadata: Metadata = { title: { default: 'App', template: '%s · Thinking' }, robots: { index: false } };
@@ -34,6 +35,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <span className="sr-only">Thinking</span>
           </Link>
           <div className="row" style={{ marginLeft: 'auto' }}>
+            <BotaoLingua />
             <Link href="/app/lab/novo" className="btn btn-primary btn-sm"><Icon name="plus" size={18} /> Nova arquitetura</Link>
             <Link href={`/u/${user.handle}`} className="row" style={{ textDecoration: 'none', color: 'inherit', '--gap': '8px' } as React.CSSProperties}>
               <Avatar name={user.name} handle={user.handle} url={user.avatar_url} />

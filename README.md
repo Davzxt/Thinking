@@ -13,7 +13,15 @@ scripts/pack.py gera os .zip que o site oferece para baixar
 
 As VPS **não treinam para ninguém**. Elas conferem os treinos, calculam a nota e geram as respostas do playground.
 
-## Publicar
+## Tudo em uma VPS só (Oracle Cloud)
+Site, banco, arquivos, HTTPS e cópia diária do banco na mesma máquina, sem Vercel. Em um Ubuntu, com o seu usuário normal:
+```
+git clone https://github.com/Davzxt/Thinking.git && cd Thinking && sh vps/oracle.sh
+```
+Sem domínio, o endereço fica `https://IP-COM-TRACOS.sslip.io`. Com domínio: `sh vps/oracle.sh meusite.com`.
+As portas 80 e 443 precisam estar abertas na Security List da Oracle. Para atualizar: `git pull && sh vps/oracle.sh`.
+
+## Publicar com a Vercel
 
 O site roda na Vercel (**Root Directory = `web`**). O banco, os arquivos e o worker rodam na sua VPS.
 Não precisa de Neon, R2 nem Resend. O login é com e-mail e senha.
@@ -56,6 +64,42 @@ git clone https://github.com/Davzxt/Thinking.git && cd Thinking && sh worker/ins
 
 ### Outros datasets
 Use `worker/prepare_dataset.py ... --out data/storage` na VPS e aprove em `/app/admin`. Só dados com licença de uso comercial.
+
+## Cérebros (`/cerebros`)
+Laboratório para quem nunca mexeu com IA: a pessoa monta uma rede de neurônios em grafo, treina no navegador e solta a
+criatura em 12 mundos (ou em um mundo que alguém desenhou). Tem desafio diário, galeria, remix, comentários, placar,
+mapa mental que vira rede, vida por regras e uma área de dados (pontos, desenhos e texto). Português e inglês.
+
+```
+web/public/cerebros/     a página inteira: JavaScript puro, sem etapa de build
+  motor.js               fórmulas, rede, mundos, treino, tamanho e desafio do dia (roda no navegador, no worker e no servidor)
+  cena.js                cenas 3D (three.js, em lib/, licença MIT): capa, página inicial e mundo do laboratório
+  treina.js              treino em segundo plano, um worker por núcleo (até 3)
+  dados.js               vizinhos, árvore, floresta e rede com retropropagação
+  exporta.js             exporta em Python e em página que roda sozinha
+  comunidade.js          conta, galeria, desafio e placar
+  ingles.js              tradução
+web/lib/cerebros.ts      validação e prova no servidor
+web/app/api/cerebros/    rotas
+```
+
+- **Nada treina no servidor.** Ele só repete a prova do cérebro enviado, com casos secretos e limite de peças e de tempo.
+- **Fórmulas e blocos são dados, não código.** São lidos por um analisador próprio, nunca por `eval`.
+- **O placar é pelo tamanho:** ligações + 3 por neurônio + 3 por bloco + operações a mais nas fórmulas. No empate, vence quem chegou antes.
+- **O desafio vira à meia-noite UTC.** As soluções abrem quando o dia termina.
+- A página funciona mesmo com a VPS fora do ar. Só contas, galeria e placar dependem dela.
+
+### Atualizar uma VPS já instalada
+As tabelas novas precisam ser criadas uma vez. Na VPS, dentro da pasta `Thinking`:
+```
+git pull && sh vps/atualizar.sh
+```
+O script faz uma cópia do banco em `data/copias` antes de mexer.
+
+## Idiomas
+O site abre em inglês; o botão "PT-BR" troca para português e fica guardado no cookie `lingua`. O código é escrito em
+português e traduzido ao montar a tela (`web/lib/jsx`). Para uma frase nova, acrescente `português|inglês` em
+`web/lib/ingles.ts` (site) ou em `web/public/cerebros/ingles.js` (Cérebros). Texto escrito por pessoas leva `translate="no"`.
 
 ## Limite de 1 hora por dia
 - O servidor conta o tempo com o relógio dele. Mudar a hora do PC não dá tempo extra.
