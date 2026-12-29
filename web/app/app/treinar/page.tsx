@@ -1,3 +1,4 @@
+import { T } from '@/lib/lingua';
 import { sql } from '@/lib/db';
 import { requirePageUser } from '@/lib/auth';
 import { activeChallenges } from '@/lib/queries';
@@ -5,7 +6,7 @@ import { quotaLeft } from '@/lib/local';
 import { TrainForm } from '@/components/TrainForm';
 import type { ArchConfig } from '@/lib/arch';
 
-export const metadata = { title: 'Treinar' };
+export const generateMetadata = () => ({ title: T('Treinar') });
 
 export default async function Treinar({ searchParams }: { searchParams: Promise<{ arch?: string; desafio?: string }> }) {
   const user = await requirePageUser('/app/treinar');

@@ -1,8 +1,9 @@
+import { T } from '@/lib/lingua';
 import { requirePageUser } from '@/lib/auth';
 import { TEMPLATES, type ArchConfig } from '@/lib/arch';
 import { ArchEditor } from '@/components/ArchEditor';
 
-export const metadata = { title: 'Nova arquitetura' };
+export const generateMetadata = () => ({ title: T('Nova arquitetura') });
 
 const BLANK: ArchConfig = {
   version: 1, modality: 'text', tokenizer: 'bytes', dim: 128, context: 256, norm: 'rms', tieOutput: true, dropout: 0,

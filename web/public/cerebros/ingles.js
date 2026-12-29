@@ -646,12 +646,13 @@ const D = new Map(), PD = new Map(), RX = [
 ];
 for (const l of T.split('\n')) { const i = l.indexOf('|'), k = l.slice(0, i), v = l.slice(i + 1); if (k === 'Pular' && D.has(k)) continue; (k.includes('#') ? PD : D).set(k, v); }
 function tr(s) { const k = s.replace(/\s+/g, ' ').trim(); if (!k) return s; let v = D.get(k); if (v == null && /\d/.test(k)) { const N = []; const p = PD.get(k.replace(/\d+(?:[.,]\d+)?/g, n => (N.push(n), '#'))); if (p) v = p.replace(/#/g, () => N.shift()); } if (v == null) for (const [r, t] of RX) if (r.test(k)) { v = k.replace(r, t); break; } return v == null || v === k ? s : s.replace(s.trim(), () => v); }
-let L = null; try { L = localStorage.getItem('thinking-lingua'); } catch (e) {} if (L !== 'en' && L !== 'pt') L = /^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en';
+let L = null; try { L = (/(?:^|; )lingua=(pt|en)/.exec(document.cookie) || [])[1] || localStorage.getItem('thinking-lingua'); } catch (e) {} if (L !== 'pt') L = 'en'; // inglês por padrão
 window.LINGUA = L; window.TR = s => L === 'en' ? tr(s) : s;
-const b = document.getElementById('lang'); b.textContent = L === 'en' ? 'PT' : 'EN'; b.lang = L === 'en' ? 'pt-BR' : 'en'; b.setAttribute('translate', 'no'); b.setAttribute('aria-label', L === 'en' ? 'Mudar para português' : 'Switch to English');
-b.onclick = () => { try { localStorage.setItem('thinking-lingua', L === 'en' ? 'pt' : 'en'); } catch (e) {} location.reload(); };
-if (L !== 'en') return; document.documentElement.lang = 'en'; document.title = 'Thinking Brains';
+const b = document.getElementById('lang'); b.textContent = L === 'en' ? 'PT-BR' : 'EN'; b.lang = L === 'en' ? 'pt-BR' : 'en'; b.setAttribute('translate', 'no'); b.setAttribute('aria-label', L === 'en' ? 'Mudar para português do Brasil' : 'Switch to English');
+b.onclick = () => { const n = L === 'en' ? 'pt' : 'en'; try { document.cookie = `lingua=${n}; path=/; max-age=31536000; samesite=lax`; localStorage.setItem('thinking-lingua', n); } catch (e) {} location.reload(); };
+const mostra = () => document.documentElement.classList.add('ok');
+if (L !== 'en') { document.documentElement.lang = 'pt-BR'; document.title = 'Thinking Cérebros'; mostra(); return; }
 const AT = ['placeholder', 'aria-label', 'alt'], fora = e => e && e.closest && e.closest('[translate=no],pre,script,style,textarea');
 function no(n) { if (n.nodeType === 3) { if (fora(n.parentElement)) return; const v = tr(n.data); if (v !== n.data) n.data = v; } else if (n.nodeType === 1) { if (!n.matches('pre,script,style')) for (const a of AT) { const o = n.getAttribute(a); if (o && !(n.getAttribute('translate') === 'no')) { const v = tr(o); if (v !== o) n.setAttribute(a, v); } } if (fora(n)) return; for (const c of n.childNodes) no(c); } }
-no(document.body); new MutationObserver(R => { for (const r of R) if (r.type === 'childList') r.addedNodes.forEach(no); else if (r.type === 'characterData') no(r.target); else no(r.target); }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: AT });
+no(document.body); mostra(); new MutationObserver(R => { for (const r of R) if (r.type === 'childList') r.addedNodes.forEach(no); else if (r.type === 'characterData') no(r.target); else no(r.target); }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: AT });
 })();

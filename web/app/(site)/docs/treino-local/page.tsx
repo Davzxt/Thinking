@@ -1,6 +1,7 @@
+import { T } from '@/lib/lingua';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = { title: 'Treinar no seu PC' };
+export const generateMetadata = () => ({ title: T('Treinar no seu PC') });
 
 export default function TreinoLocal() {
   return (

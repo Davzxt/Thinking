@@ -1,9 +1,10 @@
+import { T } from '@/lib/lingua';
 import { sql } from '@/lib/db';
 import { requirePageUser } from '@/lib/auth';
 import { quotaLeft } from '@/lib/local';
 import { AccountPanel } from '@/components/AccountPanel';
 
-export const metadata = { title: 'Conta' };
+export const generateMetadata = () => ({ title: T('Conta') });
 
 export default async function Conta() {
   const user = await requirePageUser('/app/conta');

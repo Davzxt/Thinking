@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Logo } from './Logo';
 import { getUser } from '@/lib/auth';
+import { BotaoLingua } from './BotaoLingua';
 
 export async function SiteHeader() {
   const user = await getUser();
@@ -17,6 +18,7 @@ export async function SiteHeader() {
           <Link href="/datasets">Datasets</Link>
           <Link href="/precos">Preços</Link>
           <Link href="/docs">Docs</Link>
+          <BotaoLingua />
           {user ? (
             <Link href="/app" className="btn btn-primary">Abrir o app</Link>
           ) : (

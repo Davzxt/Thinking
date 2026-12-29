@@ -1,8 +1,9 @@
+import { T } from '@/lib/lingua';
 import { sql } from '@/lib/db';
 import { requirePageUser } from '@/lib/auth';
 import { Playground } from '@/components/Playground';
 
-export const metadata = { title: 'Playground' };
+export const generateMetadata = () => ({ title: T('Playground') });
 
 export default async function PlaygroundPage({ searchParams }: { searchParams: Promise<{ arch?: string }> }) {
   const user = await requirePageUser('/app/playground');

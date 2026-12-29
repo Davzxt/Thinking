@@ -1,8 +1,9 @@
+import { T } from '@/lib/lingua';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { MODALITIES, MODALITY_LABEL, MODALITY_METRIC, MODALITY_TOKENS } from '@/lib/arch';
 
-export const metadata: Metadata = { title: 'Documentação' };
+export const generateMetadata = () => ({ title: T('Documentação') });
 
 export default function Docs() {
   return (

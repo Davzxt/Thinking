@@ -1,3 +1,4 @@
+import { local, T } from '@/lib/lingua';
 import Link from 'next/link';
 import { sql } from '@/lib/db';
 import { requirePageUser } from '@/lib/auth';
@@ -5,7 +6,7 @@ import { activeChallenges, feed, fmtScore, timeAgo } from '@/lib/queries';
 import { formatParams } from '@/lib/arch';
 import { Avatar } from '@/components/Avatar';
 
-export const metadata = { title: 'Comunidade' };
+export const generateMetadata = () => ({ title: T('Comunidade') });
 
 const VERB: Record<string, string> = { created: 'criou', forked: 'fez fork de', starred: 'deu estrela em', trained: 'treinou', commented: 'comentou em', published: 'publicou' };
 
@@ -34,7 +35,7 @@ export default async function Comunidade() {
             const rank = entries.filter((e) => e.challenge_id === c.id).sort((a, b) => a.score - b.score).slice(0, 10);
             return (
               <section key={c.id} id={c.slug} className="card-cobalt stack" style={{ padding: 28, '--gap': '14px' } as React.CSSProperties}>
-                <span className="eyebrow" style={{ color: 'var(--cobalt-soft)' }}>Desafio · termina {new Date(c.ends_at).toLocaleDateString('pt-BR')} · prêmio {c.prize}</span>
+                <span className="eyebrow" style={{ color: 'var(--cobalt-soft)' }}>Desafio · termina {new Date(c.ends_at).toLocaleDateString(local())} · prêmio {c.prize}</span>
                 <h2 className="display h3">{c.title}</h2>
                 <p style={{ margin: 0, color: 'var(--cobalt-soft)' }}>{c.description} Limite: {formatParams(Number(c.max_params))} parâmetros.</p>
                 {rank.length > 0 && (

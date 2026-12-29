@@ -1,3 +1,4 @@
+import { local } from '@/lib/lingua';
 import { sql } from './db';
 import { ARCH_SELECT, type ArchRow } from './archs';
 
@@ -38,7 +39,7 @@ export function timeAgo(d: Date | string) {
   if (s < 3600) return `há ${Math.floor(s / 60)} min`;
   if (s < 86400) return `há ${Math.floor(s / 3600)} h`;
   if (s < 30 * 86400) return `há ${Math.floor(s / 86400)} d`;
-  return new Date(d).toLocaleDateString('pt-BR');
+  return new Date(d).toLocaleDateString(local());
 }
 
 export function fmtScore(n: number | null | undefined) {

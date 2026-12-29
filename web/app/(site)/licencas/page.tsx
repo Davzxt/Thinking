@@ -1,7 +1,8 @@
+import { T } from '@/lib/lingua';
 import type { Metadata } from 'next';
 import { sql } from '@/lib/db';
 
-export const metadata: Metadata = { title: 'Licenças dos datasets' };
+export const generateMetadata = () => ({ title: T('Licenças dos datasets') });
 export const dynamic = 'force-dynamic';
 
 export default async function Licencas() {

@@ -1,9 +1,10 @@
+import { T } from '@/lib/lingua';
 import { notFound } from 'next/navigation';
 import { sql } from '@/lib/db';
 import { requirePageUser } from '@/lib/auth';
 import { AdminPanel } from '@/components/AdminPanel';
 
-export const metadata = { title: 'Moderação' };
+export const generateMetadata = () => ({ title: T('Moderação') });
 
 export default async function Admin() {
   const user = await requirePageUser('/app/admin');

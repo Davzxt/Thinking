@@ -33,9 +33,9 @@ export default async function Profile({ params }: { params: Promise<{ handle: st
       <header className="row" style={{ '--gap': '20px' } as React.CSSProperties}>
         <Avatar name={u.name} handle={u.handle} url={u.avatar_url} size="lg" />
         <div className="stack" style={{ '--gap': '6px', flex: 1 } as React.CSSProperties}>
-          <h1 className="display h3">{u.name || u.handle}</h1>
+          <h1 className="display h3" translate="no">{u.name || u.handle}</h1>
           <span className="muted">@{u.handle} · {u.reputation} de reputação · {counts.followers} seguidores · segue {counts.following}</span>
-          {u.bio && <p style={{ margin: 0 }}>{u.bio}</p>}
+          {u.bio && <p translate="no" style={{ margin: 0 }}>{u.bio}</p>}
         </div>
         {me?.id !== u.id && <FollowButton handle={u.handle} following={following.length > 0} loggedIn={!!me} />}
         {me && me.id !== u.id && <ReportLink type="user" id={u.id} loggedIn />}
@@ -47,7 +47,7 @@ export default async function Profile({ params }: { params: Promise<{ handle: st
           <div className="grid" style={{ '--min': '260px' } as React.CSSProperties}>
             {brains.map((b) => (
               <a key={b.slug} href={`/cerebros#criacao-${b.slug}`} className="card-line stack" style={{ '--gap': '6px', textDecoration: 'none', color: 'inherit' } as React.CSSProperties}>
-                <strong>{b.name}</strong>
+                <strong translate="no">{b.name}</strong>
                 <span className="small muted">{b.kind === 'cerebro' ? `Cérebro de tamanho ${b.size}` : b.kind === 'mundo' ? 'Mundo' : 'Vida por regras'} · {b.likes_count} curtidas · {b.remixes_count} remixes</span>
               </a>
             ))}

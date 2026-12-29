@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { T } from '@/lib/lingua';
 import { getUser } from '@/lib/auth';
 import { HttpError } from '@/lib/http';
 import { verCerebro, type BrainRow } from '@/lib/cerebros';
@@ -23,7 +24,7 @@ async function buscar(slug: string): Promise<BrainRow> {
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const b = await buscar((await params).slug);
-  const description = b.description || `${TIPO[b.kind]} de @${b.owner_handle}. Abra, brinque e faça a sua versão.`;
+  const description = b.description || `${T(TIPO[b.kind])} @${b.owner_handle}. ${T('Abra, brinque e faça a sua versão.')}`;
   return { title: b.name, description, openGraph: { title: b.name, description, type: 'article' }, robots: b.visibility === 'public' ? undefined : { index: false } };
 }
 
@@ -33,9 +34,9 @@ export default async function Criacao({ params }: P) {
   return (
     <div className="wrap stack" style={{ '--gap': '20px', padding: '72px clamp(20px,5vw,64px) 96px' } as React.CSSProperties}>
       <span className="pill" style={{ alignSelf: 'flex-start' }}>{TIPO[b.kind]}</span>
-      <h1 className="display h2">{b.name}</h1>
+      <h1 className="display h2" translate="no">{b.name}</h1>
       <p className="lead">por <Link href={`/u/${b.owner_handle}`}>@{b.owner_handle}</Link></p>
-      {b.description && <p style={{ maxWidth: 640, margin: 0, whiteSpace: 'pre-wrap' }}>{b.description}</p>}
+      {b.description && <p translate="no" style={{ maxWidth: 640, margin: 0, whiteSpace: 'pre-wrap' }}>{b.description}</p>}
       <AbrirCriacao slug={b.slug} />
     </div>
   );

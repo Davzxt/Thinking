@@ -1,3 +1,4 @@
+import { T } from '@/lib/lingua';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -14,7 +15,7 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = await getArch((await params).slug);
   if (!a || a.visibility !== 'public') return { title: 'Arquitetura' };
-  return { title: `${a.name} por @${a.owner_handle}`, description: a.description || `Arquitetura de ${MODALITY_LABEL[a.modality as Modality]} na Thinking.` };
+  return { title: `${a.name} @${a.owner_handle}`, description: a.description || `${T(MODALITY_LABEL[a.modality as Modality])} · Thinking` };
 }
 
 export default async function ModelPage({ params }: { params: Promise<{ slug: string }> }) {

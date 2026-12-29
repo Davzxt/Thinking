@@ -87,6 +87,11 @@ git pull && sh vps/atualizar.sh
 ```
 O script faz uma cópia do banco em `data/copias` antes de mexer.
 
+## Idiomas
+O site abre em inglês; o botão "PT-BR" troca para português e fica guardado no cookie `lingua`. O código é escrito em
+português e traduzido ao montar a tela (`web/lib/jsx`). Para uma frase nova, acrescente `português|inglês` em
+`web/lib/ingles.ts` (site) ou em `web/public/cerebros/ingles.js` (Cérebros). Texto escrito por pessoas leva `translate="no"`.
+
 ## Limite de 1 hora por dia
 - O servidor conta o tempo com o relógio dele. Mudar a hora do PC não dá tempo extra.
 - O app recebe um ticket assinado a cada 5 minutos.

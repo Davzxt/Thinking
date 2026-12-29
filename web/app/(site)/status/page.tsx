@@ -1,7 +1,8 @@
+import { T } from '@/lib/lingua';
 import type { Metadata } from 'next';
 import { sql } from '@/lib/db';
 
-export const metadata: Metadata = { title: 'Status' };
+export const generateMetadata = () => ({ title: T('Status') });
 export const dynamic = 'force-dynamic';
 
 export default async function Status() {

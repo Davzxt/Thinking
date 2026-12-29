@@ -1,9 +1,10 @@
+import { local, T } from '@/lib/lingua';
 import type { Metadata } from 'next';
 import { sql } from '@/lib/db';
 import { MODALITY_LABEL, type Modality } from '@/lib/arch';
 import { ALLOWED_LICENSES, BLOCKED_HINT } from '@/lib/licenses';
 
-export const metadata: Metadata = { title: 'Datasets' };
+export const generateMetadata = () => ({ title: T('Datasets') });
 export const dynamic = 'force-dynamic';
 
 type D = { slug: string; name: string; modality: Modality; description: string; license_spdx: string; license_url: string; source_url: string; attribution: string; size_label: string; languages: string[]; verified_at: Date | null; status: string };
@@ -35,7 +36,7 @@ export default async function Datasets() {
               <dt className="muted">Fonte</dt><dd style={{ margin: 0, overflowWrap: 'anywhere' }}><a href={d.source_url} rel="noopener noreferrer" target="_blank">{new URL(d.source_url).host}</a></dd>
               <dt className="muted">Tamanho</dt><dd style={{ margin: 0 }}>{d.size_label || '—'}</dd>
               <dt className="muted">Atribuição</dt><dd style={{ margin: 0 }}>{d.attribution || '—'}</dd>
-              <dt className="muted">Conferido</dt><dd style={{ margin: 0 }}>{d.verified_at ? new Date(d.verified_at).toLocaleDateString('pt-BR') : 'pendente'}</dd>
+              <dt className="muted">Conferido</dt><dd style={{ margin: 0 }}>{d.verified_at ? new Date(d.verified_at).toLocaleDateString(local()) : 'pendente'}</dd>
             </dl>
           </article>
         ))}

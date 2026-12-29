@@ -1,10 +1,11 @@
+import { T } from '@/lib/lingua';
 import Link from 'next/link';
 import { sql } from '@/lib/db';
 import { requirePageUser } from '@/lib/auth';
 import { timeAgo, fmtScore } from '@/lib/queries';
 import { JobStatus } from '@/components/JobStatus';
 
-export const metadata = { title: 'Treinos' };
+export const generateMetadata = () => ({ title: T('Treinos') });
 
 const KIND: Record<string, string> = { verify: 'Conferência do treino no PC', infer: 'Geração', eval: 'Avaliação' };
 

@@ -1,9 +1,10 @@
+import { local, T } from '@/lib/lingua';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { leaderboard, fmtScore, activeChallenges } from '@/lib/queries';
 import { formatParams, MODALITIES, MODALITY_LABEL, MODALITY_METRIC, type Modality } from '@/lib/arch';
 
-export const metadata: Metadata = { title: 'Placar' };
+export const generateMetadata = () => ({ title: T('Placar') });
 export const dynamic = 'force-dynamic';
 
 export default async function Placar({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
@@ -50,7 +51,7 @@ export default async function Placar({ searchParams }: { searchParams: Promise<{
           <div className="grid">
             {challenges.map((c) => (
               <div key={c.id} className="card-soft stack" style={{ '--gap': '10px' } as React.CSSProperties}>
-                <span className="eyebrow">Até {new Date(c.ends_at).toLocaleDateString('pt-BR')} · {c.prize}</span>
+                <span className="eyebrow">Até {new Date(c.ends_at).toLocaleDateString(local())} · {c.prize}</span>
                 <strong style={{ fontFamily: 'var(--f-display)', fontSize: 24, fontWeight: 400 }}>{c.title}</strong>
                 <span className="muted">{c.description}</span>
               </div>

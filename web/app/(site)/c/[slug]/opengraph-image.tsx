@@ -3,7 +3,7 @@ import { verCerebro } from '@/lib/cerebros';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const alt = 'Criação feita na Thinking';
+export const alt = 'Made on Thinking';
 
 type No = { id: string; x: number; y: number; k: string };
 
@@ -15,15 +15,15 @@ export default async function Imagem({ params }: { params: Promise<{ slug: strin
   const xs = nos.map((n) => n.x), ys = nos.map((n) => n.y);
   const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0 || 1, h = Math.max(...ys) - y0 || 1;
   const p = new Map(nos.map((n) => [n.id, { x: 40 + ((n.x - x0) / w) * 440, y: 40 + ((n.y - y0) / h) * 420, k: n.k }]));
-  const dado = b?.kind === 'cerebro' ? `${b.neurons} ${b.neurons === 1 ? 'neurônio' : 'neurônios'}, tamanho ${b.size}` : b?.kind === 'mundo' ? 'Um mundo para treinar cérebros' : 'Vida por regras';
+  const dado = b?.kind === 'cerebro' ? `${b.neurons} ${b.neurons === 1 ? 'neuron' : 'neurons'}, size ${b.size}` : b?.kind === 'mundo' ? 'A world to train brains in' : 'Life by rules';
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', background: '#fbf8ef', color: '#14161f' }}>
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 660, padding: 64 }}>
           <div style={{ display: 'flex', fontSize: 34 }}>thinking</div>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <div style={{ display: 'flex', fontSize: (b?.name.length ?? 0) > 26 ? 58 : 78, lineHeight: 1.05, letterSpacing: -2 }}>{b?.name ?? 'Cérebros'}</div>
-            <div style={{ display: 'flex', fontSize: 30, marginTop: 20, color: '#4e5160' }}>{b ? `por @${b.owner_handle}` : 'Monte um cérebro que aprende'}</div>
+            <div style={{ display: 'flex', fontSize: (b?.name.length ?? 0) > 26 ? 58 : 78, lineHeight: 1.05, letterSpacing: -2 }}>{b?.name ?? 'Brains'}</div>
+            <div style={{ display: 'flex', fontSize: 30, marginTop: 20, color: '#4e5160' }}>{b ? `by @${b.owner_handle}` : 'Build a brain that learns'}</div>
           </div>
           <div style={{ display: 'flex', fontSize: 28, color: '#0047ab' }}>{b ? dado : ''}</div>
         </div>
