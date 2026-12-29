@@ -289,3 +289,66 @@ alter table checkpoints add column if not exists arch_version integer not null d
 alter table local_sessions add column if not exists parent_key text;
 alter table datasets add column if not exists benchmark boolean not null default false;
 alter table users add column if not exists password_hash text;
+
+-- ───────────── Cérebros: criações, curtidas, comentários e recordes ─────────────
+create table if not exists brains (
+  id            uuid primary key default gen_random_uuid(),
+  slug          text unique not null,
+  owner_id      uuid not null references users(id) on delete cascade,
+  kind          text not null check (kind in ('cerebro','vida','mundo')),
+  world         text not null default '',           -- em qual mundo o cérebro foi treinado
+  name          text not null,
+  description   text not null default '',
+  data          jsonb not null,
+  size          integer not null default 0,         -- tamanho calculado pelo servidor (menor é melhor)
+  neurons       integer not null default 0,
+  links         integer not null default 0,
+  score         real,                               -- nota da prova feita pelo servidor, de 0 a 1
+  visibility    text not null default 'private' check (visibility in ('private','public')),
+  remixable     boolean not null default true,
+  forked_from   uuid references brains(id) on delete set null,
+  likes_count   integer not null default 0,
+  remixes_count integer not null default 0,
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now()
+);
+create index if not exists brains_owner on brains(owner_id, updated_at desc);
+create index if not exists brains_public on brains(visibility, created_at desc);
+create index if not exists brains_parent on brains(forked_from);
+
+create table if not exists brain_likes (
+  user_id    uuid not null references users(id) on delete cascade,
+  brain_id   uuid not null references brains(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (user_id, brain_id)
+);
+create index if not exists brain_likes_brain on brain_likes(brain_id, created_at desc);
+
+create table if not exists brain_comments (
+  id         uuid primary key default gen_random_uuid(),
+  brain_id   uuid not null references brains(id) on delete cascade,
+  author_id  uuid not null references users(id) on delete cascade,
+  body       text not null check (char_length(body) between 1 and 2000),
+  hidden     boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create index if not exists brain_comments_brain on brain_comments(brain_id, created_at);
+
+-- board: 'dia:2026-12-29' (desafio do dia) ou 'mundo:labirinto' (recorde de sempre)
+create table if not exists brain_records (
+  board      text not null,
+  user_id    uuid not null references users(id) on delete cascade,
+  data       jsonb not null,
+  size       integer not null,
+  neurons    integer not null,
+  links      integer not null,
+  score      real not null,
+  created_at timestamptz not null default now(),
+  primary key (board, user_id)
+);
+create index if not exists brain_records_rank on brain_records(board, size, created_at);
+create index if not exists brain_records_user on brain_records(user_id);
+
+alter table reports drop constraint if exists reports_target_type_check;
+alter table reports add constraint reports_target_type_check
+  check (target_type in ('architecture','comment','user','dataset','brain','brain_comment'));

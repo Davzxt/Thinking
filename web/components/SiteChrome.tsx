@@ -11,6 +11,7 @@ export async function SiteHeader() {
           <Logo />
         </Link>
         <div className="links">
+          <a href="/cerebros">Cérebros</a>
           <Link href="/explorar">Explorar</Link>
           <Link href="/placar">Placar</Link>
           <Link href="/datasets">Datasets</Link>
@@ -41,6 +42,7 @@ export function SiteFooter() {
         <div className="row" style={{ '--gap': '24px', alignItems: 'flex-start' } as React.CSSProperties}>
           <div className="stack" style={{ '--gap': '8px' } as React.CSSProperties}>
             <strong style={{ color: 'var(--ink)' }}>Produto</strong>
+            <a href="/cerebros">Cérebros</a>
             <Link href="/explorar">Explorar</Link>
             <Link href="/placar">Placar</Link>
             <Link href="/datasets">Datasets</Link>

@@ -57,6 +57,36 @@ git clone https://github.com/Davzxt/Thinking.git && cd Thinking && sh worker/ins
 ### Outros datasets
 Use `worker/prepare_dataset.py ... --out data/storage` na VPS e aprove em `/app/admin`. Só dados com licença de uso comercial.
 
+## Cérebros (`/cerebros`)
+Laboratório para quem nunca mexeu com IA: a pessoa monta uma rede de neurônios em grafo, treina no navegador e solta a
+criatura em 12 mundos (ou em um mundo que alguém desenhou). Tem desafio diário, galeria, remix, comentários, placar,
+mapa mental que vira rede, vida por regras e uma área de dados (pontos, desenhos e texto). Português e inglês.
+
+```
+web/public/cerebros/     a página inteira: JavaScript puro, sem etapa de build
+  motor.js               fórmulas, rede, mundos, treino, tamanho e desafio do dia (roda no navegador, no worker e no servidor)
+  treina.js              treino em segundo plano, um worker por núcleo (até 3)
+  dados.js               vizinhos, árvore, floresta e rede com retropropagação
+  exporta.js             exporta em Python e em página que roda sozinha
+  comunidade.js          conta, galeria, desafio e placar
+  ingles.js              tradução
+web/lib/cerebros.ts      validação e prova no servidor
+web/app/api/cerebros/    rotas
+```
+
+- **Nada treina no servidor.** Ele só repete a prova do cérebro enviado, com casos secretos e limite de peças e de tempo.
+- **Fórmulas e blocos são dados, não código.** São lidos por um analisador próprio, nunca por `eval`.
+- **O placar é pelo tamanho:** ligações + 3 por neurônio + 3 por bloco + operações a mais nas fórmulas. No empate, vence quem chegou antes.
+- **O desafio vira à meia-noite UTC.** As soluções abrem quando o dia termina.
+- A página funciona mesmo com a VPS fora do ar. Só contas, galeria e placar dependem dela.
+
+### Atualizar uma VPS já instalada
+As tabelas novas precisam ser criadas uma vez. Na VPS, dentro da pasta `Thinking`:
+```
+git pull && sh vps/atualizar.sh
+```
+O script faz uma cópia do banco em `data/copias` antes de mexer.
+
 ## Limite de 1 hora por dia
 - O servidor conta o tempo com o relógio dele. Mudar a hora do PC não dá tempo extra.
 - O app recebe um ticket assinado a cada 5 minutos.
