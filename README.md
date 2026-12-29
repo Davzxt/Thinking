@@ -13,7 +13,15 @@ scripts/pack.py gera os .zip que o site oferece para baixar
 
 As VPS **não treinam para ninguém**. Elas conferem os treinos, calculam a nota e geram as respostas do playground.
 
-## Publicar
+## Tudo em uma VPS só (Oracle Cloud)
+Site, banco, arquivos, HTTPS e cópia diária do banco na mesma máquina, sem Vercel. Em um Ubuntu, com o seu usuário normal:
+```
+git clone https://github.com/Davzxt/Thinking.git && cd Thinking && sh vps/oracle.sh
+```
+Sem domínio, o endereço fica `https://IP-COM-TRACOS.sslip.io`. Com domínio: `sh vps/oracle.sh meusite.com`.
+As portas 80 e 443 precisam estar abertas na Security List da Oracle. Para atualizar: `git pull && sh vps/oracle.sh`.
+
+## Publicar com a Vercel
 
 O site roda na Vercel (**Root Directory = `web`**). O banco, os arquivos e o worker rodam na sua VPS.
 Não precisa de Neon, R2 nem Resend. O login é com e-mail e senha.
@@ -65,6 +73,7 @@ mapa mental que vira rede, vida por regras e uma área de dados (pontos, desenho
 ```
 web/public/cerebros/     a página inteira: JavaScript puro, sem etapa de build
   motor.js               fórmulas, rede, mundos, treino, tamanho e desafio do dia (roda no navegador, no worker e no servidor)
+  cena.js                cenas 3D (three.js, em lib/, licença MIT): capa, página inicial e mundo do laboratório
   treina.js              treino em segundo plano, um worker por núcleo (até 3)
   dados.js               vizinhos, árvore, floresta e rede com retropropagação
   exporta.js             exporta em Python e em página que roda sozinha
